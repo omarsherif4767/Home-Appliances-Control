@@ -7,25 +7,14 @@ A TM4C123 LaunchPad controls a lamp and a plug (two relays) from an Android app 
 
 ## Start here (for the discussion)
 
-1. **`Theory_Explained.pdf`**: the theory you need first, assuming no knowledge. It covers:
-   - electricity, hex and the C you need;
-   - the microcontroller and GPIO;
-   - interrupts, ISRs, the NVIC and the vector table;
-   - SysTick, debouncing, UART, Bluetooth, the ADC and relays.
-
-   Each chapter ends by naming the part of the code guide and the slide that build on it. **Read this first.**
-2. **`Code_Explained.pdf`**: every part of the code explained twice, first in simple words, then in embedded terms, with where each piece is (.h / .c file and line). Ends with a glossary and likely discussion questions.
-   `CODE_GUIDE.md` has the same material as plain text notes, file by file.
-3. **`Pin_Sheet.pdf`** (4 pages): every pin, its wire, and exactly how the firmware programs it (each register, value, file and line). Keep it open while reading the code.
-4. **`Presentation.html`**: our project presentation (the TA's lab deck, tailored to our build: door on PE0, vibration sensor, noise fixes, our app, test results). Open it in Chrome or Edge and click or press the arrow keys to step through.
-5. **`Project_Description.pdf`**: the official project description.
+1. **`CODE_GUIDE.md`**: the code explained file by file: layers, every file, one command end to end, the app, discussion Q&A.
+2. **`Pin_Sheet.pdf`** (4 pages): every pin, its wire, and exactly how the firmware programs it (each register, value, file and line). Keep it open while reading the code.
+3. **`Project_Description.pdf`**: the official project description.
 
 ## What is in this folder
 
 | Item | What it is |
 |---|---|
-| `Theory_Explained.pdf` | The background theory, from zero: electricity, hex, C, GPIO, interrupts, NVIC, SysTick, UART, Bluetooth, ADC, relays, glossary, Q&A |
-| `Code_Explained.pdf` | The code in simple words and embedded terms, file and line locations, pin table, file map, glossary, discussion Q&A |
 | `Pin_Sheet.pdf` | Every pin: what it does, its connection, and the register setup that programs it |
 | `CODE_GUIDE.md` | Code explanation: layers, every file, one command end to end, the app, discussion Q&A |
 | `GUIDE.md` | Setup guide: build and flash the firmware, test the Bluetooth link, build and install the app |
