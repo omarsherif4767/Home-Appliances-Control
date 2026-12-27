@@ -5,9 +5,9 @@
 \label{sec:limits}
 
 \begin{itemize}
-  \item \textbf{No recorded alarm on the real board.} In the only hardware log where we set a limit below room temperature, noise damaged the command (\code{ERR:UuRLIMIT:20}), so no alarm followed. The alarm passes in the simulator and the app tests. \todo{repeat on the board with \code{LIMIT:20} and add the result}
-  \item \textbf{Vibration sensor not tested with 220\,V} or with the relays switching.
-  \item \textbf{No recorded test of the final app.} The phone tests are described in our setup guide but have no saved log, and the hardware logs come from laptop scripts.
+  \item \textbf{The alarm on the real board is on video, not in a log.} In the only hardware log where we set a limit below room temperature, noise damaged the command (\code{ERR:UuRLIMIT:20}), so no alarm followed. Our videos show it working twice (Section~\ref{sec:testing}).
+  \item \textbf{Vibration sensor not measured on the finished panel.} The video shows knock alerts there, but we have no logged count of false alerts while the relays switch.
+  \item \textbf{No saved log from the final app.} Our videos show it working, but the measured success rates come from laptop scripts.
   \item \textbf{Temperature accuracy is not verified} against a reference thermometer.
   \item \textbf{The app cannot see the manual switch.} It shows the relay state, which may differ from the lamp.
   \item \textbf{The link is not secured} beyond the HC-05's pairing PIN.

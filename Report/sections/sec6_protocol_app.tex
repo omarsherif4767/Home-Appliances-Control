@@ -58,7 +58,44 @@ File & Responsibility \\
 
 The \textbf{connect} screen lists the paired HC-05. The \textbf{home} screen shows the temperature, the lamp and plug tiles, the door and the vibration count. A panel sets the \textbf{temperature limit}. The \textbf{door log} groups openings and closings by day, and the \textbf{messages} screen shows every line sent and received, which we used for debugging. When \code{ALARM:1} arrives, the temperature card turns red, a pop-up appears and the phone vibrates.
 
-\medskip\noindent\todo{add app screenshots: connect, home, temperature limit, door log, messages}
+Figures~\ref{fig:app_home} and~\ref{fig:app_log} show these screens during use.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.27\linewidth}
+\centering
+\includegraphics[height=7.8cm]{figures/app_home.jpg}\\[2pt]
+{\footnotesize (a) Home}
+\end{minipage}\hspace{0.05\linewidth}
+\begin{minipage}[t]{0.27\linewidth}
+\centering
+\includegraphics[height=7.8cm]{figures/app_limit.jpg}\\[2pt]
+{\footnotesize (b) Temperature limit}
+\end{minipage}\hspace{0.05\linewidth}
+\begin{minipage}[t]{0.27\linewidth}
+\centering
+\includegraphics[height=7.8cm]{figures/app_alert.jpg}\\[2pt]
+{\footnotesize (c) Alert}
+\end{minipage}
+\caption{The app connected to the real board. In (b) the limit is lowered to 20\,\textdegree C while the room is at 21.2\,\textdegree C, and in (c) the alert appears. Frames from our videos, cropped and straightened.}
+\label{fig:app_home}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.27\linewidth}
+\centering
+\includegraphics[height=7.8cm]{figures/app_doorlog.jpg}\\[2pt]
+{\footnotesize (a) Door log}
+\end{minipage}\hspace{0.05\linewidth}
+\begin{minipage}[t]{0.27\linewidth}
+\centering
+\includegraphics[height=7.8cm]{figures/app_messages.jpg}\\[2pt]
+{\footnotesize (b) Messages}
+\end{minipage}
+\caption{Left: door log of 22 December 2026, newest first. Right: messages exchanged with the board, with sent lines on the right. Frames from our videos, cropped and straightened.}
+\label{fig:app_log}
+\end{figure}
 
 \subsection{Keeping the App and the Board in Step}
 
