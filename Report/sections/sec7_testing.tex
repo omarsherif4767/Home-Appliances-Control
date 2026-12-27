@@ -1,0 +1,64 @@
+\section{Testing and Results}
+\label{sec:testing}
+
+We tested at three levels: the firmware on a simulated board, the app against an imitation board, and the real board from a laptop. The laptop scripts connect to the HC-05, send commands, and save every line with its time, so the hardware results below come from recorded logs.
+
+\subsection{Simulator and App Tests}
+
+Table~\ref{tab:sim} gives the results that did not involve our hardware. They check logic, not wiring or electrical behaviour.
+
+\begin{table}[H]
+\centering
+\caption{Tests without the real board.}
+\label{tab:sim}
+\small
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+Test & What it checks & Result \\
+\midrule
+Firmware simulator & 46 register checks after start-up and 54 checks of behaviour: commands, bounce, alarm, noise bytes, vibration rules, ACK before relay, stack use & 100 of 100 passed \\
+App test suite & Protocol parsing (14 tests), paced sending (5), controller logic (16), screens (5) & 40 of 40 passed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The app result is from a run on 22 December 2026. The simulator run is saved in \code{sim\_report\_PE0\_20261211.txt}. It covers the door on \code{PE0}. It also confirms three properties that are hard to see on the board: start-up never switches a relay on, a released relay pin is never driven to 3.3\,V, and each of the 12 relay changes happens after its acknowledgement has been fully sent.
+
+\subsection{Hardware Tests}
+
+Table~\ref{tab:hw} lists the tests on the real board in time order. The log files are in the \code{Tools} folder of the project; the lamp test file name also ends in \code{\_ackfirst}.
+
+\begin{table}[H]
+\centering
+\caption{Hardware tests and results. Dates are in December 2026.}
+\label{tab:hw}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.75cm}Yl@{}}
+\toprule
+Date & Test & Result & Log file \\
+\midrule
+7 Dec & First full test & 14 of 30 commands acknowledged correctly; 12 garbled or rejected; 4 with no reply & \code{test\_log\_20261207\_1557} \\
+7 Dec & Fan switching, relay before ACK & 4 of 10 commands correct at the first try, 6 after resending; 6 damaged lines & \code{fan\_test\_20261207\_1608} \\
+7 Dec & Fan switching, ACK before relay & 10 of 10 ACKs intact; no damaged lines; 105 of 110 \code{STATUS?} requests answered & \code{fan\_test\_20261207\_1614} \\
+7 Dec & Lamp and plug, one command after 4\,s idle & 8 of 10 commands acknowledged, in 44 to 67\,ms & \code{lamp\_test\_20261207\_1645} \\
+10 Dec & Direct command or empty line first & Direct: 10 of 12 at the first try. Empty line first: 12 of 12. Both lost commands worked when resent & \code{wake\_test\_20261210\_2009} \\
+10 Dec & Relay LEDs with 220\,V, 3 rounds & Both relays went off every time and stayed off (observed by eye) & \code{led\_test\_20261210\_220V} \\
+10 Dec & Vibration sensor, no 220\,V & 0 alerts in 20\,s untouched; 5 of 5 knocks gave one alert each & \code{vib\_test\_20261210\_2138} \\
+10 Dec & Door on \code{PA4} & 0 of 4 steps correct; always closed & \code{door\_test\_20261210\_2348} \\
+11 Dec & \code{PA4} with nothing connected & Still reads closed & \code{door\_test\_bare\_pin\_20261211\_0004} \\
+11 Dec & Door on \code{PE0} & 3 of 4 steps correct (see below) & \code{door\_test\_PE0\_20261211\_0031} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Discussion}
+
+\paragraph{Door.} The script marked the first step of the \code{PE0} test as wrong. The board already reported \code{DOOR:OPEN} when the test began, so the instruction to move the magnet away caused no change and no message. The following three movements each produced exactly one correct message, and \code{STATUS?} agreed every time.
+
+\paragraph{Bluetooth link.} The link improved in steps but is not perfect. In the second fan test, all five unanswered \code{STATUS?} requests were the first one sent after the fan was switched off, about 0.25\,s after the switch. In the lamp test, one of the two failures returned a damaged line (\code{ERR:*}) and the other returned nothing. The empty line before each command gave 12 successes out of 12, but this sample is too small to show that no command will ever be lost. The app therefore keeps its retry.
+
+\paragraph{Vibration.} Each of the five prompted knocks gave one alert. The log also contains two further alerts in the pauses between knocks. The log does not say what caused them; the panel may have been touched, or the sensor may be set too sensitively.
+
+\paragraph{Relay LEDs.} The log of this test records the steps and the expected result, not what was seen. The outcome in Table~\ref{tab:hw} is the observation recorded in our setup guide.
+
+\paragraph{Temperature.} The board sent a reading every second throughout the logs. We did not compare the readings with a reference thermometer. In the lamp test the reading varied between 21.1 and 22.8\degC{} within about a minute, which is more than room temperature is likely to change in that time. We have not found the cause.

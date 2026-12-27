@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[term] (s) at (0,0) {One second passed};
+\node[io,text width=3.0cm] (p1) at (0,-1.3) {Read ADC 16 times};
+\node[proc,text width=3.6cm] (p2) at (0,-2.8) {Average, convert to mV\\(= tenths of \textdegree C)};
+\node[io,text width=3.0cm] (p3) at (0,-4.2) {Send \texttt{TEMP:xx.x}};
+\node[dec,text width=2.3cm] (d1) at (0,-6.0) {Temperature $>$ limit?};
+\node[proc,text width=1.75cm] (n1) at (-1.7,-7.9) {Alarm = 1};
+\node[proc,text width=1.75cm] (n0) at (1.7,-7.9) {Alarm = 0};
+\node[dec,text width=1.7cm] (d2) at (0,-9.5) {Alarm changed?};
+\node[io,text width=2.7cm] (p4) at (0,-11.3) {Send \texttt{ALARM:1}\\or \texttt{ALARM:0}};
+\node[term] (r) at (3.0,-11.3) {Return};
+\draw[flow](s)--(p1);\draw[flow](p1)--(p2);\draw[flow](p2)--(p3);\draw[flow](p3)--(d1);
+\draw[flow](d1.west)-|node[lab,above,pos=.2]{yes}(-2.4,-7.5);\draw[flow](d1.east)-|node[lab,above,pos=.2]{no}(2.4,-7.5);
+\draw[flow](n1.south)|-($(d2.north)+(0,.25)$)--(d2.north);\draw[black!80,semithick](n0.south)|-($(d2.north)+(0,.25)$);
+\draw[flow](d2)--node[lab,right]{yes}(p4);\draw[flow](p4)--(r);\draw[flow](d2)-|node[lab,above,pos=.25]{no}(r);
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\t/\f/\s in {
+ 4.0/Main loop/{main.c}/box,
+ 3.0/Application/{app.c \quad protocol.c}/box,
+ 2.0/Devices (HAL)/{relay.c \; door.c \; lm35.c \; bluetooth.c \; vibration.c}/box,
+ 1.0/Drivers (MCAL)/{dio.c \; adc.c \; uart1.c \; systick.c}/box,
+ 0/Hardware/{TM4C123GH6PM registers}/main}
+ {\node[\s, minimum width=9.6cm, minimum height=7mm, font=\footnotesize\ttfamily] (n\y) at (0,\y) {\f};
+  \node[anchor=east,font=\footnotesize\bfseries] at (-5.1,\y) {\t};}
+\foreach \a/\b in {4.0/3.0,3.0/2.0,2.0/1.0,1.0/0} \draw[flow] (0,\a-0.35) -- (0,\b+0.35);
+\end{tikzpicture}

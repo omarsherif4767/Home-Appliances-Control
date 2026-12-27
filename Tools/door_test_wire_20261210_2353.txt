@@ -1,0 +1,20 @@
+﻿23:53:42  Could not open COM6 (try 1)
+23:53:44.941     <- LAMP:0
+23:53:44.943     <- PLUG:0
+23:53:44.944     <- DOOR:CLOSED
+23:53:44.977     <- ALARM:0
+23:53:46  Start: the board says DOOR:CLOSED
+23:53:46  ROUND 1 - PULL the reed wire off PA4 (let its end touch nothing) now
+23:54:01.369     <- LAMP:0
+23:54:01.370     <- PLUG:0
+23:54:01.371     <- DOOR:CLOSED
+23:54:01.396     <- ALARM:0
+23:54:02      sent by itself: nothing   STATUS? says: DOOR:CLOSED   WRONG
+23:54:02  ROUND 1 - PUT the reed wire back on PA4 now
+23:54:05.674     <- VIB:1
+23:54:17.660     <- LAMP:0
+23:54:17.664     <- PLUG:0
+23:54:17.668     <- DOOR:CLOSED
+23:54:17.693     <- ALARM:0
+23:54:19      sent by itself: nothing   STATUS? says: DOOR:CLOSED   WRONG
+23:54:19  RESULT: 0 of 2 steps right; 40 temperatures received

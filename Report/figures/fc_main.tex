@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+% start-up
+\node[term] (s) at (0,0) {Reset};
+\node[proc,text width=3.9cm] (i1) at (0,-1.4) {\texttt{SysTick\_Init}, \texttt{Relay\_Init}\\(1\,ms tick, relays off)};
+\node[proc,text width=3.9cm] (i2) at (0,-3.0) {\texttt{Door\_Init}, \texttt{Vibration\_Init},\\\texttt{LM35\_Init}, \texttt{BT\_Init}};
+\node[proc,text width=3.9cm] (i3) at (0,-4.6) {Enable interrupts\\(\texttt{CPSIE I})};
+\node[proc,text width=3.9cm] (i4) at (0,-6.2) {\texttt{App\_Init}: limit = 30,\\no alarm};
+\node[io,text width=3.3cm] (i5) at (0,-7.8) {Send door state};
+\foreach \a/\b in {s/i1,i1/i2,i2/i3,i3/i4,i4/i5} \draw[flow] (\a) -- (\b);
+% loop
+\node[dec,text width=2.3cm] (d1) at (6,-0.3) {Complete line received?};
+\node[dec,text width=2.3cm] (d2) at (6,-2.7) {Door state changed?};
+\node[dec,text width=2.3cm] (d3) at (6,-5.1) {New shake detected?};
+\node[dec,text width=2.3cm] (d4) at (6,-7.5) {One second passed?};
+\node[proc] (w) at (6,-9.4) {Sleep until next interrupt (\texttt{WFI})};
+\node[proc,text width=2.9cm] (a1) at (10.9,-0.3) {Run the command\\\texttt{App\_HandleLine}};
+\node[io,text width=2.5cm] (a2) at (10.9,-2.7) {Send \texttt{DOOR:}};
+\node[io,text width=2.5cm] (a3) at (10.9,-5.1) {Send \texttt{VIB:1}};
+\node[proc,text width=2.9cm] (a4) at (10.9,-7.5) {Read LM35, send\\\texttt{TEMP:}, check alarm};
+\foreach \n/\m in {1/2,2/3,3/4} {
+ \draw[flow] (d\n) -- node[lab,right,pos=.35]{no} (d\m);
+ \draw[flow] (d\n) -- node[lab,above]{yes} (a\n);
+ \draw[flow] (a\n.south) |- ($(d\m.north)+(0,0.2)$);}
+\draw[flow] (d4) -- node[lab,right,pos=.35]{no} (w);
+\draw[flow] (d4) -- node[lab,above]{yes} (a4);
+\draw[flow] (a4.south) |- ($(w.north)+(0,0.25)$);
+\coordinate (lt) at (2.95,0.95);
+\draw[flow] (w.west) -| (lt) -| (d1.north);
+\draw[flow] (i5.south) -- ++(0,-1.75) -| (2.65,1.25) -| ($(d1.north)+(0.35,-0.14)$);
+\end{tikzpicture}

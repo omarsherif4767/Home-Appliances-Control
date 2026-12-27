@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon background: the app's purple gradient (Palette.purple). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="#A58BFF"
+        android:endColor="#6A48F0"
+        android:type="linear" />
+</shape>

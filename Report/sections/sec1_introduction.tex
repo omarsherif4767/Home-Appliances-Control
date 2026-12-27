@@ -1,0 +1,40 @@
+\section{Introduction and Requirements}
+\label{sec:intro}
+
+The project asks each team to build a prototype that lets a phone control and monitor a small home through the TM4C123GH6PM board. Our system has three parts: an Android app, an HC-05 Bluetooth module that acts as a wireless serial cable, and a LaunchPad that reads the sensors and drives the relays. The app and the board exchange short text lines, such as \code{LAMP:1}, at 9600 baud.
+
+\subsection{Requirements and How They Are Met}
+
+Table~\ref{tab:req} lists each requirement in the project description, the part of the design that meets it, and the evidence we hold. ``Hardware'' means a test on the real board, and ``simulator'' means the firmware ran on a simulated board. Section~\ref{sec:testing} gives the results in full.
+
+\begin{table}[H]
+\centering
+\caption{Project requirements, our implementation, and the evidence for each.}
+\label{tab:req}
+\small
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\toprule
+\# & Requirement & Implementation & Evidence \\
+\midrule
+R1 & Switch a 220\,V lamp from the app; manual switch keeps working & Relay 1 on \code{PA2}, contacts in parallel with the manual switch & Hardware: relay and lamp tests with 220\,V \\
+R2 & Switch a power plug from the app; no power when off & Relay 2 on \code{PA3}, contacts in series with live & Hardware: fan switched 10 times with every ACK intact \\
+R3 & Show the door as open or closed & Reed switch on \code{PE0}, edge interrupt, 50\,ms debounce & Hardware: magnet test after the move to \code{PE0} \\
+R4 & Show the room temperature every second & LM35 on \code{PE3} (\code{AIN0}), \code{TEMP:} line each second & Hardware: \code{TEMP} lines in the saved logs \\
+R5 & Set a temperature limit; alert above it & \code{LIMIT:n} from the app; the board sends \code{ALARM:1} or \code{ALARM:0} & Simulator and app tests; no saved hardware log of an alarm (Section~\ref{sec:limits}) \\
+R6 & Save the time of every door change and list it & The app stamps each change with the phone's clock and stores it & App tests; code in \code{board\_controller.dart} and \code{storage.dart} \\
+Extra & Not required: knock alert & Vibration sensor on \code{PD6}, \code{VIB:1} line & Hardware: 5 knocks, without 220\,V \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Deviations from the Project Description}
+\label{sec:deviations}
+
+The project description fixes one pin map for all teams. We differ from it in two places:
+
+\begin{itemize}
+  \item \textbf{The door switch is on \code{PE0} instead of \code{PA4}.} On our LaunchPad \code{PA4} reads 0 even with nothing connected and the internal pull-up enabled, so it cannot sense an open switch. Section~\ref{sec:pa4} describes how we established this. A test setup wired for \code{PA4} will not see our door.
+  \item \textbf{\code{PD6} carries an additional vibration sensor.} It uses a free pin and adds one message, \code{VIB:1}. The required pins, the required messages and the reply to \code{STATUS?} are unchanged by it.
+\end{itemize}
+
+The board also answers a line it cannot understand with \code{ERR:<line>}, which the description does not define.

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1cm,y=1cm, msg/.style={->,semithick}, act/.style={font=\scriptsize,align=left,anchor=west,fill=white,inner sep=2pt}]
+\foreach \x/\n/\t in {0/a/App,4.4/h/HC-05,8.8/b/Firmware,12.4/r/Relay 1}{
+ \node[main,minimum width=2cm] (\n) at (\x,0) {\textbf{\t}};
+ \draw[dashed,black!50] (\x,-0.4) -- (\x,-8.1);}
+\draw[msg] (0,-1.0) -- node[lab,above]{empty line} (4.4,-1.0);
+\draw[msg] (4.4,-1.2) -- node[lab,above]{\texttt{\textbackslash n}} (8.8,-1.2);
+\draw[msg] (8.8,-1.8) -- node[lab,above]{\texttt{ERR:}} (4.4,-1.8);
+\draw[msg] (4.4,-2.0) -- node[lab,above]{\texttt{ERR:} (ignored)} (0,-2.0);
+\draw[<->,black!60] (-0.5,-1.0) -- node[lab,left]{100\,ms} (-0.5,-2.9);
+\draw[msg] (0,-2.9) -- node[lab,above]{\texttt{LAMP:1}} (4.4,-2.9);
+\draw[msg] (4.4,-3.1) -- node[lab,above]{\texttt{LAMP:1\textbackslash n}} (8.8,-3.1);
+\node[act] at (8.95,-3.75) {bytes to ring buffer,\\line built and parsed};
+\draw[msg] (8.8,-4.6) -- node[lab,above]{\texttt{ACK:LAMP:1}} (4.4,-4.6);
+\draw[msg] (4.4,-4.8) -- node[lab,above]{\texttt{ACK:LAMP:1}} (0,-4.8);
+\node[act] at (8.95,-5.1) {wait until sent};
+\node[act,anchor=west] at (0.15,-5.35) {tile shows On};
+\draw[msg] (8.8,-5.9) -- node[lab,above]{\texttt{PA2} low} (12.4,-5.9);
+\node[act] at (8.95,-6.5) {ignore vibration for 0.5\,s};
+\node[act] at (10.2,-7.3) {contacts close,\\lamp lights};
+\draw[<->,black!60] (-1.75,-0.95) -- node[lab,left,align=right]{resend if\\no \texttt{ACK}\\in 1.5\,s} (-1.75,-7.6);
+\end{tikzpicture}

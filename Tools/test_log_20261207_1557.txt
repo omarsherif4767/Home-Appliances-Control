@@ -1,0 +1,245 @@
+﻿Full test, started 12/07/2026 15:57:17
+Connected on COM6
+  <- TEMP:23.2
+  <- TEMP:22.9
+  <- ERR:
+  <- TEMP:23.1
+-> STATUS?   15:57:23
+  <- LAMP:0
+  <- PLUG:0
+  <- DOOR:CLOSED
+  <- TEMP:23.1
+  <- ALARM:0
+  <- TEMP:23.0
+  <- TEMP:23.0
+-> LAMP:1   15:57:25
+  <- ACK:LAMP:1
+  <- TEMP:22.9
+  <- TEMP:23.2
+   (waiting 5 s)
+  <- TEMP:23.3
+  <- TEMP:22.7
+  <- TEMP:23.0
+  <- TEMP:22.9
+  <- TEMP:22.9
+  <- TEMP:22.9
+-> LAMP:0   15:57:33
+  <- ACK:LAMP:0
+  <- TEMP:23.2
+  <- TEMP:23.2
+   (waiting 3 s)
+  <- TEMP:23.3
+  <- TEMP:23.1
+  <- TEMP:22.8
+-> PLUG:1   15:57:38
+  <- ACK:PU?TEMP:21.8
+  <- TEMP:22.0
+   (waiting 5 s)
+  <- TEMP:21.9
+  <- TEMP:21.8
+  <- TEMP:21.9
+  <- TEMP:21.8
+  <- TEMP:22.0
+  <- TEMP:22.1
+-> PLUG:0   15:57:45
+  <- TEMP:23.2
+   (waiting 3 s)
+  <- TEMP:22.9
+  <- TEMP:23.0
+  <- TEMP:23.2
+  <- TEMP:23.0
+-> PLUG:1   15:57:50
+  <- ERR:UuRPLUG:1
+  <- TEMP:23.2
+  <- TEMP:22.9
+   (waiting 3 s)
+  <- TEMP:23.2
+  <- TEMP:22.8
+  <- TEMP:23.0
+-> PLUG:0   15:57:56
+  <- ACK:PLUG:0
+  <- TEMP:23.2
+  <- TEMP:23.1
+-> LAMP:1   15:57:58
+  <- ACK:LAMP:1
+  <- TEMP:23.0
+  <- TEMP:23.2
+   (waiting 3 s)
+  <- TEMP:23.0
+  <- TEMP:22.8
+  <- TEMP:23.1
+  <- TEMP:23.0
+-> LAMP:0   15:58:03
+  <- ACK:LAMP:0
+  <- TEMP:22.8
+  <- TEMP:23.0
+   (waiting 2 s)
+  <- TEMP:23.1
+  <- TEMP:23.0
+-> PLUG:1   15:58:08
+  <- ACK:PLUG:1
+  <- TEMP:23.0
+  <- TEMP:23.1
+   (waiting 3 s)
+  <- TEMP:22.9
+  <- TEMP:22.8
+  <- TEMP:23.0
+  <- TEMP:22.9
+-> PLUG:0   15:58:13
+  <- ACK;PLUG:0
+  <- TEMP:22.0
+  <- TEMP:22.0
+-> LAMP:1   15:58:15
+  <- ERR:*
+  <- TEMP:23.0
+  <- TEMP:23.0
+   (waiting 3 s)
+  <- TEMP:22.8
+  <- TEMP:22.8
+  <- TEMP:23.0
+-> LAMP:0   15:58:20
+  <- ERR:RLAMP:0
+  <- TEMP:23.1
+  <- TEMP:22.2
+   (waiting 2 s)
+  <- TEMP:22.9
+  <- TEMP:22.8
+  <- TEMP:22.8
+-> PLUG:1   15:58:25
+  <- ACK:PLUG:1
+  <- TEMP:22.8
+  <- TEMP:23.0
+   (waiting 3 s)
+  <- TEMP:22.8
+  <- TEMP:22.8
+  <- TEMP:23.1
+-> PLUG:0   15:58:30
+  <- ACK:PLUG:0
+  <- TEMP:21.8
+  <- TEMP:21.9
+-> LAMP:1   15:58:32
+  <- ERR:*
+  <- TEMP:23.0
+  <- TEMP:23.0
+   (waiting 3 s)
+  <- TEMP:22.9
+  <- TEMP:23.2
+  <- TEMP:22.7
+  <- TEMP:23.0
+-> LAMP:0   15:58:38
+  <- ERR:RLAMP:0
+  <- TEMP:22.8
+  <- TEMP:23.1
+   (waiting 2 s)
+  <- TEMP:22.8
+  <- TEMP:23.2
+-> PLUG:1   15:58:42
+  <- ACK:PLUG:1
+  <- TEMP:23.0
+  <- TEMP:22.9
+   (waiting 1 s)
+  <- TEMP:23.2
+  <- TEMP:22.8
+-> PLUG:0   15:58:45
+  <- ACKU0
+  <- TEMP:21.5
+  <- TEMP:21.9
+   (waiting 1 s)
+  <- TEMP:21.6
+-> PLUG:1   15:58:49
+  <- TEMP:23.0
+  <- TEMP:22.5
+   (waiting 1 s)
+  <- TEMP:22.7
+  <- TEMP:22.9
+-> PLUG:0   15:58:52
+  <- ERR:UuRPLUG:0
+  <- TEMP:23.0
+  <- TEMP:22.9
+   (waiting 1 s)
+  <- TEMP:22.9
+-> PLUG:1   15:58:56
+  <- ACK:PLUG:1
+  <- TEMP:22.7
+  <- TEMP:23.1
+   (waiting 1 s)
+  <- TEMP:23.0
+  <- TEMP:22.6
+-> PLUG:0   15:58:59
+  <- ACKU0
+  <- TEMP:21.5
+   (waiting 1 s)
+  <- TEMP:21.9
+  <- TEMP:22.0
+-> PLUG:1   15:59:02
+  <- TEMP:22.9
+  <- TEMP:23.1
+   (waiting 1 s)
+  <- TEMP:22.8
+-> PLUG:0   15:59:05
+  <- ERR:UuRPLUG:0
+  <- TEMP:23.2
+  <- TEMP:22.8
+   (waiting 1 s)
+  <- TEMP:22.8
+-> PLUG:1   15:59:09
+  <- ACK:PLUG:1
+  <- TEMP:22.0
+  <- TEMP:21.8
+   (waiting 1 s)
+  <- TEMP:21.8
+  <- TEMP:21.8
+-> PLUG:0   15:59:12
+  <- TEMP:23.1
+  <- TEMP:23.0
+   (waiting 1 s)
+  <- TEMP:22.9
+-> LIMIT:20   15:59:16
+  <- ERR:UuRLIMIT:20
+  <- TEMP:22.8
+  <- TEMP:23.1
+   (waiting 3 s)
+  <- TEMP:22.8
+  <- TEMP:23.1
+  <- TEMP:22.8
+  <- TEMP:23.2
+-> LIMIT:30   15:59:21
+  <- ACK:LIMIT:30
+  <- TEMP:22.8
+   (waiting 3 s)
+  <- TEMP:22.8
+  <- TEMP:23.1
+  <- TEMP:22.8
+  <- TEMP:22.8
+-> LAMP:0   15:59:26
+  <- ACK:LAMP:0
+  <- TEMP:22.9
+-> PLUG:0   15:59:27
+  <- ACK:PLUG:0
+  <- TEMP:21.8
+  <- TEMP:21.5
+   (waiting 20 s)
+  <- TEMP:21.3
+  <- TEMP:21.7
+  <- TEMP:22.0
+  <- TEMP:21.6
+  <- TEMP:21.3
+  <- TEMP:21.8
+  <- TEMP:22.0
+  <- TEMP:21.8
+  <- TEMP:21.5
+  <- TEMP:21.9
+  <- TEMP:21.8
+  <- TEMP:21.8
+  <- TEMP:21.7
+  <- TEMP:22.0
+  <- TEMP:21.1
+  <- TEMP:21.4
+  <- TEMP:21.6
+  <- TEMP:21.5
+  <- TEMP:21.8
+  <- TEMP:21.5
+  <- TEMP:21.6
+-> STATUS?   15:59:50
+  <- TEMP:22.8
+  <- TEMP:22.8

@@ -1,0 +1,73 @@
+20:09:41.597        <- ERR:
+20:09:42.139        <- ACK:LAMP:0
+20:09:42.194        <- ACK:PLUG:0
+20:09:42.219  --- Round 1, direct ---
+20:09:45.304        <- ACK:LAMP:1
+20:09:45.310  LAMP:1  OK
+20:09:48.394        <- ACK:LAMP:0
+20:09:48.394  LAMP:0  OK
+20:09:51.459        <- ACK:PLUG:1
+20:09:51.459  PLUG:1  OK
+20:09:54.507        <- ACK:PLUG:0
+20:09:54.516  PLUG:0  OK
+20:09:54.518  --- Round 1, wake-up ---
+20:09:57.643        <- ACK:LAMP:1
+20:09:57.644  LAMP:1  OK
+20:10:00.714        <- ERR:
+20:10:00.759        <- ACK:LAMP:0
+20:10:00.759  LAMP:0  OK
+20:10:03.828        <- ERR:
+20:10:03.873        <- ACK:PLUG:1
+20:10:03.876  PLUG:1  OK
+20:10:06.928        <- ERR:
+20:10:07.008        <- ACK:PLUG:0
+20:10:07.011  PLUG:0  OK
+20:10:07.011  --- Round 2, direct ---
+20:10:10.094        <- ACK:LAMP:1
+20:10:10.094  LAMP:1  OK
+20:10:13.137        <- ACK:LAMP:0
+20:10:13.139  LAMP:0  OK
+20:10:16.211        <- ACK:PLUG:1
+20:10:16.222  PLUG:1  OK
+20:10:20.509        <- ACK:PLUG:0
+20:10:20.513  PLUG:0  LOST, sent again: OK
+20:10:20.513  --- Round 2, wake-up ---
+20:10:23.637        <- ACK:LAMP:1
+20:10:23.639  LAMP:1  OK
+20:10:26.694        <- ERR:
+20:10:26.772        <- ACK:LAMP:0
+20:10:26.774  LAMP:0  OK
+20:10:29.826        <- ERR:
+20:10:29.926        <- ACK:PLUG:1
+20:10:29.929  PLUG:1  OK
+20:10:32.993        <- ERR:
+20:10:33.072        <- ACK:PLUG:0
+20:10:33.074  PLUG:0  OK
+20:10:33.077  --- Round 3, direct ---
+20:10:36.159        <- ACK:LAMP:1
+20:10:36.159  LAMP:1  OK
+20:10:39.226        <- ACK:LAMP:0
+20:10:39.226  LAMP:0  OK
+20:10:42.328        <- ACK:PLUG:1
+20:10:42.337  PLUG:1  OK
+20:10:46.626        <- ACK:PLUG:0
+20:10:46.626  PLUG:0  LOST, sent again: OK
+20:10:46.643  --- Round 3, wake-up ---
+20:10:49.791        <- ACK:LAMP:1
+20:10:49.791  LAMP:1  OK
+20:10:52.859        <- ERR:
+20:10:52.936        <- ACK:LAMP:0
+20:10:52.940  LAMP:0  OK
+20:10:56.008        <- ERR:
+20:10:56.071        <- ACK:PLUG:1
+20:10:56.073  PLUG:1  OK
+20:10:59.139        <- ERR:
+20:10:59.228        <- ACK:PLUG:0
+20:10:59.228  PLUG:0  OK
+20:10:59.228  --- Both OFF ---
+20:10:59.294        <- ACK:LAMP:0
+20:10:59.339        <- ACK:PLUG:0
+20:11:00.274  Final: LAMP:0 PLUG:0
+20:11:00.278  RESULT direct  : 10 of 12 worked the first time
+20:11:00.281  RESULT wake-up : 12 of 12 worked the first time
+20:11:00.284  RESULT resend  : 2 of 2 lost commands worked when sent once more

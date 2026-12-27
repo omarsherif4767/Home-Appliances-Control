@@ -1,0 +1,38 @@
+﻿23:57:22.403     <- LAMP:0
+23:57:22.408     <- PLUG:0
+23:57:22.409     <- DOOR:CLOSED
+23:57:22.436     <- ALARM:0
+23:57:23  Start: the board says DOOR:CLOSED
+23:57:23  FIRST: Pull the blue vibration wire off P D 6, and leave it off
+23:57:29.494     <- VIB:1
+23:57:41.712     <- LAMP:0
+23:57:41.716     <- PLUG:0
+23:57:41.717     <- DOOR:CLOSED
+23:57:41.745     <- ALARM:0
+23:57:43      now the board says DOOR:CLOSED
+23:57:43  ROUND 1 - MAGNET AWAY from the reed switch now
+23:57:53.666     <- LAMP:0
+23:57:53.670     <- PLUG:0
+23:57:53.697     <- DOOR:CLOSED
+23:57:53.701     <- ALARM:0
+23:57:55      sent by itself: nothing   STATUS? says: DOOR:CLOSED   WRONG
+23:57:55  ROUND 1 - MAGNET BACK at the reed switch now
+23:58:05.255     <- LAMP:0
+23:58:05.256     <- PLUG:0
+23:58:05.286     <- DOOR:CLOSED
+23:58:05.288     <- ALARM:0
+23:58:06      sent by itself: nothing   STATUS? says: DOOR:CLOSED   WRONG
+23:58:06  ROUND 2 - MAGNET AWAY from the reed switch now
+23:58:16.793     <- LAMP:0
+23:58:16.793     <- PLUG:0
+23:58:16.793     <- DOOR:CLOSED
+23:58:16.826     <- ALARM:0
+23:58:18      sent by itself: nothing   STATUS? says: DOOR:CLOSED   WRONG
+23:58:18  ROUND 2 - MAGNET BACK at the reed switch now
+23:58:28.337     <- LAMP:0
+23:58:28.338     <- PLUG:0
+23:58:28.370     <- DOOR:CLOSED
+23:58:28.403     <- ALARM:0
+23:58:29      sent by itself: nothing   STATUS? says: DOOR:CLOSED   WRONG
+23:58:29  RESULT: 0 of 4 steps right; 76 temperatures received
+23:58:33  LAST: Put the blue wire back on P D 6

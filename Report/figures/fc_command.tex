@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[term] (s) at (0,0) {Line received};
+\node[proc,text width=3.4cm] (p) at (0,-1.3) {Check prefix and value\\\texttt{Protocol\_Parse}};
+\node[dec,text width=2.1cm] (d1) at (0,-3.2) {\texttt{LAMP} or \texttt{PLUG}?};
+\node[dec,text width=2.1cm] (d2) at (0,-5.4) {\texttt{LIMIT}?};
+\node[dec,text width=2.1cm] (d3) at (0,-7.5) {\texttt{STATUS?}};
+\node[io,text width=2.8cm] (e) at (0,-9.3) {Send \texttt{ERR:<line>}};
+\node[io,text width=1.7cm] (a1) at (4.1,-3.2) {Send \texttt{ACK:}};
+\node[proc,text width=1.9cm] (a2) at (6.85,-3.2) {Wait until\\last bit sent};
+\node[proc,text width=1.6cm] (a3) at (9.3,-3.2) {Switch\\the relay};
+\node[proc,text width=2.1cm] (a4) at (11.8,-3.2) {Ignore vibration for 0.5\,s};
+\node[proc,text width=1.9cm] (b1) at (4.1,-5.4) {Store the\\new limit};
+\node[io,text width=1.6cm] (b2) at (6.85,-5.4) {Send \texttt{ACK:}};
+\node[proc,text width=1.9cm] (b3) at (9.5,-5.4) {Re-check\\the alarm};
+\node[io,text width=5.4cm] (c1) at (6.3,-7.5) {Send \texttt{LAMP:}, \texttt{PLUG:}, \texttt{DOOR:},\\\texttt{TEMP:} and \texttt{ALARM:}};
+\node[term] (r) at (11.8,-9.3) {Return};
+\draw[flow] (s)--(p); \draw[flow] (p)--(d1);
+\draw[flow] (d1)--node[lab,right]{no}(d2); \draw[flow] (d2)--node[lab,right]{no}(d3); \draw[flow] (d3)--node[lab,right]{no}(e);
+\draw[flow] (d1)--node[lab,above]{yes}(a1); \draw[flow](a1)--(a2); \draw[flow](a2)--(a3); \draw[flow](a3)--(a4);
+\draw[flow] (d2)--node[lab,above]{yes}(b1); \draw[flow](b1)--(b2); \draw[flow](b2)--(b3);
+\draw[flow] (d3)--node[lab,above]{yes}(c1);
+\draw[flow] (a4)--(r); \draw[flow] (b3) -- (b3 -| r); \draw[flow] (c1) -- (c1 -| r); \draw[flow] (e)--(r);
+\end{tikzpicture}

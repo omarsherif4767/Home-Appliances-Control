@@ -1,0 +1,128 @@
+\section{Firmware Design}
+\label{sec:firmware}
+
+The firmware is written in C for IAR Embedded Workbench and accesses the peripheral registers directly. It uses no operating system, no floating-point arithmetic and no \code{sprintf}. The processor runs at 16\,MHz.
+
+\subsection{Layered Structure}
+
+The code is divided into layers, and each layer calls only those below it (Figure~\ref{fig:layers}). The application layer never touches a register, so it reads like the project description. When the door switch moved from \code{PA4} to \code{PE0}, the changes were confined to \code{door.c}, \code{door.h} and the vector table.
+
+\begin{figure}[H]
+\centering
+\input{figures/layers}
+\caption{Firmware layers. \texttt{systick.c} is also read by the door, vibration and Bluetooth modules for their time limits.}
+\label{fig:layers}
+\end{figure}
+
+\subsection{Interrupts Collect, the Main Loop Acts}
+
+Four interrupt service routines (ISRs) record that something happened and return. The main loop then does the slower work, such as parsing text and sending replies. Table~\ref{tab:isr} lists the pairs.
+
+\begin{table}[H]
+\centering
+\caption{Interrupt handlers and the main-loop functions that act on what they record.}
+\label{tab:isr}
+\small
+\begin{tabularx}{\linewidth}{@{}llYl@{}}
+\toprule
+Handler & Source & What it records & Handled by \\
+\midrule
+\code{SystickHandler} & SysTick, 1\,ms & Millisecond count; one-second flag & \code{SysTick\_SecondElapsed} \\
+\code{UART1\_Handler} & UART1, IRQ 6 & Received byte into the ring buffer & \code{BT\_ReadLine} \\
+\code{GPIOPortE\_Handler} & \code{PE0}, IRQ 4 & Time of the latest door edge & \code{Door\_Update} \\
+\code{GPIOPortD\_Handler} & \code{PD6}, IRQ 3 & Edge count, time of the latest & \code{Vibration\_Update} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Short handlers matter for two reasons: other events wait while an ISR runs, and the stack is only 512 bytes. Variables shared between an ISR and the main loop are declared \code{volatile} so the compiler reads them from memory each time. Global interrupts are enabled with \code{CPSIE I} only after every driver is initialised. At the end of each pass the loop executes \code{WFI}, which puts the processor to sleep until the next interrupt, at most 1\,ms later.
+
+\subsection{Time Base (SysTick)}
+
+SysTick is loaded with $16000-1$, which gives one interrupt per millisecond at 16\,MHz. The handler increments a counter, returned by \code{Millis()}, and sets a flag every 1000 ticks. \code{SysTick\_SecondElapsed()} clears the flag as it reads it, so each second produces exactly one temperature message. The debounce, vibration and line-timeout limits all use \code{Millis()}, so none of them needs a blocking delay.
+
+\subsection{Relay Outputs}
+
+The relay module is active-low: pulling IN to 0\,V turns the relay on. The firmware does not write a high level to turn it off. A high output is only 3.3\,V, while the module's input circuit is supplied from 5\,V, so 3.3\,V may not switch it off completely. Instead the pin becomes an input and releases the wire, and the module's own resistor pulls IN towards 5\,V (Listing~\ref{lst:relay}).
+
+\begin{lstlisting}[caption={Relay control, from \texttt{relay.c}.},label={lst:relay}]
+if (state == RELAY_ON)
+{
+    DIO_Init(RELAY_PORT, pin, OUTPUT);
+    DIO_WritePin(RELAY_PORT, pin, RELAY_ACTIVE_LEVEL);  /* LOW */
+}
+else
+{
+    DIO_Init(RELAY_PORT, pin, INPUT);   /* release the wire */
+}
+relayState[relay] = state;
+\end{lstlisting}
+
+\code{Relay\_Init} releases both pins, so both relays are off after a reset. The array \code{relayState} keeps the commanded state for the \code{STATUS?} reply.
+
+\subsection{Door Switch and Debouncing}
+
+With the magnet near, the reed switch closes and connects \code{PE0} to ground, which reads 0 (closed). With the magnet away, the switch opens and the internal pull-up makes \code{PE0} read 1 (open). Both edges raise an interrupt. \code{PE0} can also be analog input \code{AIN3}, so its analog function is disabled.
+
+A mechanical contact bounces, so one movement produces several edges. The ISR stores only the time of the latest edge. \code{Door\_Update} waits until the pin has been quiet for 50\,ms, reads it once, and reports a change only if the level differs from the last confirmed one. One movement therefore gives one message. Figure~\ref{fig:fc_door} shows the logic.
+
+\subsection{Temperature Measurement}
+
+The LM35 outputs 10\,mV per \textdegree C. ADC0 converts the voltage on \code{PE3} with sample sequencer 3, started by software. Each reading is the average of 16 conversions, which reduces noise. The conversion to millivolts is
+\begin{equation}
+V_{\mathrm{mV}} = \frac{\mathit{raw}\times 3300}{4095}, \qquad
+T_{0.1\,^{\circ}\mathrm{C}} = V_{\mathrm{mV}} .
+\end{equation}
+Because 1\,mV corresponds to 0.1\degC{}, the value in millivolts is already the temperature in tenths of a degree; 275\,mV is 27.5\degC. One ADC step is about 0.8\,mV, or 0.08\degC, so one decimal place is all that the measurement supports.
+
+\subsection{UART and Ring Buffer}
+
+UART1 runs at 9600 baud with 8 data bits, no parity and 1 stop bit. The divisor is
+\begin{equation}
+\mathrm{BRD} = \frac{16\,000\,000}{16 \times 9600} = 104.1667,
+\end{equation}
+so \code{UART1\_IBRD\_R} is 104 and \code{UART1\_FBRD\_R} is $\mathrm{round}(0.1667\times 64)=11$. The actual rate is 9599.5 baud, an error of about 0.005\%.
+
+The hardware FIFOs are off, so every byte raises an interrupt and \code{UART1\_Handler} stores it in a 64-byte ring buffer. Only the ISR changes the head index and only the main loop changes the tail index, so no locking is needed. One slot stays empty to tell a full buffer from an empty one, which leaves room for 63 bytes. If the buffer is full, the new byte is dropped. Transmission uses polling, because replies are short.
+
+\subsection{Line Assembly and Noise Filtering}
+\label{sec:lines}
+
+\code{BT\_ReadLine} builds a line from the buffered bytes and never waits. It ignores \code{\textbackslash r} and ends a line at \code{\textbackslash n}. Three further rules protect it from electrical noise:
+
+\begin{itemize}
+  \item Any byte that is not printable ASCII is skipped. A zero byte left in the line would otherwise end the string early.
+  \item If a partial line has waited more than 200\,ms, it is discarded before the next byte is used. A real command arrives in about 7\,ms, so a long gap means the partial line was noise.
+  \item A line longer than 23 characters is dropped as a whole.
+\end{itemize}
+
+\subsection{Command Parsing and Execution}
+
+\code{Protocol\_Parse} checks the prefix and then the value. \code{LAMP:} and \code{PLUG:} accept only \code{0} or \code{1}, and \code{LIMIT:} accepts an optional minus sign and one to three digits. Anything else is answered with \code{ERR:<line>} and changes nothing. The strictness is deliberate: a damaged command must never switch a 220\,V load.
+
+For relay commands, \code{App\_HandleLine} sends the acknowledgement first and moves the relay afterwards (Listing~\ref{lst:ack}). \code{BT\_WaitSent} waits until the last bit has left the transmit pin. The relay contacts move about 5 to 10\,ms after the pin changes, so the noise they create can no longer damage the acknowledgement. Section~\ref{sec:noise} gives the measurements behind this order. The acknowledgement therefore confirms that the board accepted the command; it does not measure the relay contacts.
+
+\begin{lstlisting}[caption={Order of operations for a relay command, from \texttt{app.c}.},label={lst:ack}]
+case CMD_PLUG:
+    SendKeyValue("ACK:", line);
+    BT_WaitSent();                              /* last bit has left */
+    Relay_Set(RELAY_PLUG, (uint8_t)cmd.value);
+    Vibration_Pause();                          /* ignore the click  */
+    break;
+\end{lstlisting}
+
+\subsection{Temperature Alarm}
+
+The board decides the alarm and the app only displays it. The alarm is on when the temperature in tenths is greater than the limit times ten, so a temperature equal to the limit is not an alarm. \code{UpdateAlarm} runs after every temperature reading and after every new limit, and sends \code{ALARM:1} or \code{ALARM:0} only when the state changes. The limit is 30\degC{} after a reset, because the board does not store it permanently.
+
+\subsection{Vibration Sensor (Extra Feature)}
+
+While the sensor shakes, its output changes between 0 and 1 many times. The ISR counts the edges and \code{Vibration\_Update} interprets the count. With no sensor connected, the internal pull-up holds \code{PD6} steady and nothing is sent.
+
+\begin{itemize}
+  \item At least 4 edges, with less than 200\,ms between them, are a shake. The board sends \code{VIB:1} once.
+  \item Fewer edges followed by 200\,ms of quiet are treated as noise and forgotten.
+  \item After a report, the sensor must be calm for 3\,s before the next one, so one shake gives one message.
+  \item For 500\,ms after a relay command the sensor is ignored.
+\end{itemize}
+

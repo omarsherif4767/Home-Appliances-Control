@@ -1,0 +1,178 @@
+simulated 15900 ms in 24 s wall time
+END 15965 step=167 adcReads=240 PC=1304
+PASS init register: SYSCTL_RCGCGPIO A,B,D,E
+PASS init register: SYSCTL_RCGCUART UART1
+PASS init register: SYSCTL_RCGCADC ADC0
+PASS init register: GPIOA DIR  PA2,PA3 released (relays OFF)
+PASS init register: GPIOA DEN  PA2,PA3 digital, PA4 not used
+PASS init register: GPIOA AFSEL PA2,PA3 off
+PASS init register: GPIOA IM   nothing unmasked (PA4 not used)
+PASS init register: GPIOA PUR  PA2,PA3 no pull-up (the module pulls IN up)
+PASS init register: GPIOB AFSEL PB0,PB1 UART
+PASS init register: GPIOB PCTL PB0,PB1 = U1Rx/U1Tx
+PASS init register: GPIOB DEN  PB0,PB1 digital
+PASS init register: GPIOB AMSEL PB0,PB1 off
+PASS init register: GPIOB PUR  PB0 pull-up (U1Rx idle high)
+PASS init register: GPIOD DIR  PD6 input
+PASS init register: GPIOD AFSEL PD6 off
+PASS init register: GPIOD DEN  PD6 digital
+PASS init register: GPIOD AMSEL PD6 off
+PASS init register: GPIOD PUR  PD6 pull-up (quiet with no sensor)
+PASS init register: GPIOD IS   PD6 edge
+PASS init register: GPIOD IBE  PD6 both edges
+PASS init register: GPIOD IM   only PD6 unmasked
+PASS init register: GPIOE DIR  PE3 input
+PASS init register: GPIOE AFSEL PE3 alt
+PASS init register: GPIOE DEN  PE3 not digital
+PASS init register: GPIOE AMSEL PE3 analog
+PASS init register: GPIOE DIR  PE0 input (door)
+PASS init register: GPIOE AFSEL PE0 off
+PASS init register: GPIOE DEN  PE0 digital
+PASS init register: GPIOE AMSEL PE0 off
+PASS init register: GPIOE PUR  PE0 pull-up
+PASS init register: GPIOE IS   PE0 edge
+PASS init register: GPIOE IBE  PE0 both edges
+PASS init register: GPIOE IM   only PE0 unmasked
+PASS init register: UART1 IBRD 104 (9600 @16MHz)
+PASS init register: UART1 FBRD 11
+PASS init register: UART1 LCRH 8N1, FIFO off
+PASS init register: UART1 CTL  UARTEN|TXE|RXE
+PASS init register: UART1 IM   RX interrupt
+PASS init register: NVIC EN0   IRQ3 GPIOD + IRQ4 GPIOE + IRQ6 UART1
+PASS init register: SysTick CTRL enable|int|sysclk
+PASS init register: SysTick RELOAD 15999 (1 ms)
+PASS init register: ADC0 ACTSS SS3 on
+PASS init register: ADC0 EMUX  SS3 software trigger
+PASS init register: ADC0 SSMUX3 AIN0 (PE3)
+PASS init register: ADC0 SSCTL3 IE0|END0
+PASS init register: CPACR FPU enabled (CP10,CP11)
+PASS boot: sends DOOR:CLOSED (door closed at start)
+PASS boot: both relays OFF (PA2=PA3=1, active-low)
+PASS LAMP:1 -> ACK:LAMP:1
+PASS LAMP:1 -> PA2 low (lamp relay ON)
+PASS PLUG:1 -> ACK:PLUG:1
+PASS PLUG:1 -> PA3 low (plug relay ON)
+PASS STATUS?\r\n -> 5 status lines (\r ignored)
+PASS door opens with bounce -> exactly one DOOR:OPEN
+PASS DOOR:OPEN sent ~50 ms after the last bounce
+PASS TEMP sent every second (15 times in 15.9 s)
+PASS TEMP timing within +-5 ms of each second
+PASS ADC raw 342 -> TEMP:27.5
+PASS LIMIT:25 above temp -> ACK + ALARM:1
+PASS LIMIT:40 -> ACK + ALARM:0
+PASS LAMP:0 -> ACK and PA2 high
+PASS PLUG:0 -> ACK and PA3 high
+PASS LAMP:2 rejected (ERR), relays unchanged
+PASS unknown command -> ERR:HELLO
+PASS 40-char line is dropped silently
+PASS next command after long line still works
+PASS lower-case lamp:1 rejected
+PASS LIMIT:abc rejected
+PASS LIMIT: (empty) rejected
+PASS LIMIT:-5 accepted, ALARM:1
+PASS LIMIT:1000 (4 digits) rejected
+PASS LIMIT:30 -> ACK + ALARM:0
+PASS ADC 400 -> TEMP:32.2 then ALARM:1
+PASS door closes with bounce -> exactly one DOOR:CLOSED
+PASS two commands in one burst -> both ACKed, both relays ON
+PASS ADC 372 -> TEMP:29.9 then ALARM:0
+PASS STATUS? -> LAMP:1 PLUG:1 DOOR:CLOSED TEMP:29.9 ALARM:0
+PASS noise 0x00 before LAMP:0 ignored -> ACK and PA2 high
+PASS noise 0xFF/0x00/0x1B inside PLUG:0 ignored -> ACK and PA3 high
+PASS line of noise only -> treated as an empty line (ERR:)
+PASS TEMP exactly at limit (30.0) -> no alarm
+PASS junk "UuR", 300 ms pause, PLUG:1 -> junk dropped, ACK and PA3 low
+PASS PLUG + :0 sent 147 ms apart -> still one command (ACK, PA3 high)
+PASS TEMP 30.1 above limit -> ALARM:1
+PASS ADC 0 -> TEMP:0.0 then ALARM:0
+PASS 40 chars without newline, 260 ms pause, LAMP:1 -> ACK and PA2 low
+PASS all sensor edges were played
+PASS vibration at power-up is ignored
+PASS 3 stray edges, then 1 more 296 ms later -> no VIB (noise)
+PASS a knock -> exactly one VIB:1, within 20 ms
+PASS still shaking -> no second VIB
+PASS STATUS? reply unchanged after a knock (5 lines, no VIB)
+PASS a new knock after 3 s calm -> one more VIB:1
+PASS shaking from the relay click -> no VIB, LAMP:0 works
+PASS a knock while the door opens -> VIB:1 and DOOR:OPEN, once each
+PASS every relay switch (12) happens after its ACK is fully sent
+PASS start-up never switches a relay on
+PASS ON = pin driven low, OFF = pin released (never driven to 3.3 V)
+PASS no HardFault / unexpected interrupt
+PASS stack use fits the 512-byte stack with margin
+
+100/100 checks passed
+
+Other simulator output:
+Cycle count limit exceeded: 255446289 (max 254400000)
+
+All lines the board sent:
+      0 ms  DOOR:CLOSED
+    108 ms  ACK:LAMP:1
+    208 ms  ACK:PLUG:1
+    310 ms  LAMP:1
+    310 ms  PLUG:1
+    310 ms  DOOR:CLOSED
+    310 ms  TEMP:0.0
+    310 ms  ALARM:0
+    454 ms  DOOR:OPEN
+   1000 ms  TEMP:27.5
+   1110 ms  ACK:LIMIT:25
+   1110 ms  ALARM:1
+   1210 ms  ACK:LIMIT:40
+   1210 ms  ALARM:0
+   1308 ms  ACK:LAMP:0
+   1358 ms  ACK:PLUG:0
+   1408 ms  ERR:LAMP:2
+   1457 ms  ERR:HELLO
+   1610 ms  ACK:LIMIT:30
+   1708 ms  ERR:lamp:1
+   1761 ms  ERR:LIMIT:abc
+   1808 ms  ERR:LIMIT:
+   1860 ms  ACK:LIMIT:-5
+   1860 ms  ALARM:1
+   1912 ms  ERR:LIMIT:1000
+   1960 ms  ACK:LIMIT:30
+   1960 ms  ALARM:0
+   2000 ms  TEMP:32.2
+   2000 ms  ALARM:1
+   2153 ms  DOOR:CLOSED
+   2508 ms  ACK:LAMP:1
+   2515 ms  ACK:PLUG:1
+   3000 ms  TEMP:29.9
+   3000 ms  ALARM:0
+   3509 ms  LAMP:1
+   3509 ms  PLUG:1
+   3509 ms  DOOR:CLOSED
+   3509 ms  TEMP:29.9
+   3509 ms  ALARM:0
+   3609 ms  ACK:LAMP:0
+   3711 ms  ACK:PLUG:0
+   3804 ms  ERR:
+   4000 ms  TEMP:30.0
+   4408 ms  ACK:PLUG:1
+   4654 ms  ACK:PLUG:0
+   5000 ms  TEMP:30.1
+   5000 ms  ALARM:1
+   6000 ms  TEMP:0.0
+   6000 ms  ALARM:0
+   6408 ms  ACK:LAMP:1
+   7000 ms  TEMP:0.0
+   7706 ms  VIB:1
+   8000 ms  TEMP:0.0
+   9000 ms  TEMP:0.0
+  10000 ms  TEMP:0.0
+  11000 ms  TEMP:0.0
+  11009 ms  LAMP:1
+  11009 ms  PLUG:0
+  11009 ms  DOOR:CLOSED
+  11009 ms  TEMP:0.0
+  11009 ms  ALARM:0
+  11706 ms  VIB:1
+  12000 ms  TEMP:0.0
+  13000 ms  TEMP:0.0
+  14000 ms  TEMP:0.0
+  14908 ms  ACK:LAMP:0
+  15000 ms  TEMP:0.0
+  15506 ms  VIB:1
+  15560 ms  DOOR:OPEN

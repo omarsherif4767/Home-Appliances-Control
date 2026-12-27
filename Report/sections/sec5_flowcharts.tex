@@ -1,0 +1,58 @@
+\section{Program Flowcharts}
+\label{sec:flowcharts}
+
+The flowcharts use the standard shapes: rounded ends for start and return, rectangles for processing, slanted boxes for input and output, and diamonds for decisions.
+
+\subsection{Start-Up and Main Loop}
+
+Figure~\ref{fig:fc_main} shows \code{main}. After initialisation the program checks four event sources in turn and then sleeps. No check waits for its event, so a source with nothing to report does not hold up the others.
+
+\begin{figure}[H]
+\centering
+\input{figures/fc_main}
+\caption{Start-up (left) and main loop (right), from \texttt{main.c}.}
+\label{fig:fc_main}
+\end{figure}
+
+\subsection{Handling a Received Command}
+
+Figure~\ref{fig:fc_cmd} shows \code{App\_HandleLine}. In the relay branch the acknowledgement leaves the board completely before the relay pin changes.
+
+\begin{figure}[H]
+\centering
+\input{figures/fc_command}
+\caption{Command handling, from \texttt{app.c} and \texttt{protocol.c}.}
+\label{fig:fc_cmd}
+\end{figure}
+
+\subsection{Interrupt Handlers}
+
+Figure~\ref{fig:fc_isr} shows the four handlers. The GPIO handlers clear the interrupt flag first; the UART handler empties the receiver and then clears it. SysTick needs no manual clearing.
+
+\begin{figure}[H]
+\centering
+\input{figures/fc_isr}
+\caption{The four interrupt service routines.}
+\label{fig:fc_isr}
+\end{figure}
+
+\newpage
+\subsection{Door Debouncing, Temperature and Alarm}
+
+Figure~\ref{fig:fc_door} shows \code{Door\_Update}, which runs on every pass of the main loop. Each bounce restarts the 50\,ms wait because the ISR overwrites the stored time. Figure~\ref{fig:fc_temp} shows the work done once per second for the temperature and alarm.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.47\linewidth}
+\centering
+\input{figures/fc_door}
+\caption{Door debouncing, from \texttt{door.c}.}
+\label{fig:fc_door}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\input{figures/fc_temp}
+\caption{Temperature and alarm, from \texttt{lm35.c} and \texttt{app.c}.}
+\label{fig:fc_temp}
+\end{minipage}
+\end{figure}

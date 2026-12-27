@@ -1,0 +1,30 @@
+﻿23:49:03.113     <- LAMP:0
+23:49:03.147     <- PLUG:0
+23:49:03.189     <- DOOR:CLOSED
+23:49:03.191     <- ALARM:0
+23:49:04  Start: the board says DOOR:CLOSED
+23:49:04  ROUND 1 - MAGNET AWAY from the reed switch now
+23:49:15.513     <- LAMP:0
+23:49:15.544     <- PLUG:0
+23:49:15.548     <- DOOR:CLOSED
+23:49:15.591     <- ALARM:0
+23:49:16      sent by itself: nothing   STATUS? says: DOOR:CLOSED   WRONG
+23:49:16  ROUND 1 - MAGNET BACK at the reed switch now
+23:49:27.103     <- LAMP:0
+23:49:27.106     <- PLUG:0
+23:49:27.109     <- DOOR:CLOSED
+23:49:27.135     <- ALARM:0
+23:49:28      sent by itself: nothing   STATUS? says: DOOR:CLOSED   WRONG
+23:49:28  ROUND 2 - MAGNET AWAY from the reed switch now
+23:49:38.618     <- LAMP:0
+23:49:38.620     <- PLUG:0
+23:49:38.620     <- DOOR:CLOSED
+23:49:38.650     <- ALARM:0
+23:49:40      sent by itself: nothing   STATUS? says: DOOR:CLOSED   WRONG
+23:49:40  ROUND 2 - MAGNET BACK at the reed switch now
+23:49:50.118     <- LAMP:0
+23:49:50.150     <- PLUG:0
+23:49:50.151     <- DOOR:CLOSED
+23:49:50.181     <- ALARM:0
+23:49:51      sent by itself: nothing   STATUS? says: DOOR:CLOSED   WRONG
+23:49:51  RESULT: 0 of 4 steps right; 56 temperatures received

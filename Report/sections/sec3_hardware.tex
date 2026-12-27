@@ -1,0 +1,131 @@
+\section{Hardware Design}
+\label{sec:hardware}
+
+\subsection{System Overview}
+
+Figure~\ref{fig:block} shows the complete system. The LaunchPad reads three sensors, drives two relays, and exchanges text with the phone through the HC-05.
+
+\begin{figure}[H]
+\centering
+\input{figures/block}
+\caption{System block diagram of our build, with the door on \texttt{PE0} and vibration sensor on \texttt{PD6}.}
+\label{fig:block}
+\end{figure}
+
+\subsection{Component List}
+
+Table~\ref{tab:components} lists the components. All except the vibration sensor are required by the project description.
+
+\begin{table}[H]
+\centering
+\caption{Components used in the prototype.}
+\label{tab:components}
+\small
+\begin{tabularx}{\linewidth}{@{}Ylp{7.6cm}@{}}
+\toprule
+Component & Qty & Purpose \\
+\midrule
+TM4C123GH6PM LaunchPad board & 1 & EK-TM4C123GXL; runs the firmware at 16\,MHz \\
+HC-05 Bluetooth module & 1 & Wireless serial link to the phone \\
+LM35 temperature sensor & 1 & Room temperature, 10\,mV per \textdegree C \\
+Magnetic door switch (reed switch and magnet) & 1 & Door open or closed \\
+5\,V relay module, 2 channels, active-low & 1 & Switches the lamp and the plug \\
+External 5\,V supply, at least 1\,A & 1 & Powers the relays, LM35 and HC-05 \\
+220\,V lamp with manual switch & 1 & First controlled load \\
+Power plug (socket) & 1 & Second controlled load \\
+Vibration sensor module (VCC, GND, DO) & 1 & Our extra: detects a knock on the panel \\
+Android phone & 1 & Runs the app \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Pin Map}
+
+Table~\ref{tab:pins} gives the pin map as built. The header positions are those of the LaunchPad.
+
+\begin{table}[H]
+\centering
+\caption{Pin map as built. \texttt{PA4}, the door pin in the project description, is left unconnected.}
+\label{tab:pins}
+\small
+\begin{tabularx}{\linewidth}{@{}lllY@{}}
+\toprule
+Pin & Header & Connected to & Configuration \\
+\midrule
+\code{PA2} & J2--10 & Relay module IN1 (lamp) & Output low for ON, input for OFF \\
+\code{PA3} & J2--9 & Relay module IN2 (plug) & Output low for ON, input for OFF \\
+\code{PE0} & J2--3 & Reed switch, other wire to GND & Digital input, pull-up, both-edge interrupt \\
+\code{PE3} & J3--9 & LM35 OUT & Analog input \code{AIN0}, ADC0 sequencer 3 \\
+\code{PB0} & J1--3 & HC-05 TXD & \code{U1Rx}, pull-up, receive interrupt \\
+\code{PB1} & J1--4 & HC-05 RXD & \code{U1Tx} \\
+\code{PD6} & J4--8 & Vibration sensor DO & Digital input, pull-up, both-edge interrupt \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Low-Voltage Wiring}
+
+Figure~\ref{fig:wiring} shows every low-voltage connection. Points with the same supply label are joined.
+
+\begin{figure}[H]
+\centering
+\input{figures/wiring_low}
+\caption{Low-voltage wiring as built. All points marked GND are common, including the LaunchPad and the external supply.}
+\label{fig:wiring}
+\end{figure}
+
+The LaunchPad is powered by its USB cable, and the external 5\,V supply powers the relay module (with its JD-VCC jumper fitted), the LM35 and the HC-05. The relay coils draw about 70\,mA each, which is why they do not run from the LaunchPad. Joining the grounds gives every signal the same 0\,V reference; without it the relay inputs, the UART and the LM35 reading would have no defined level.
+
+Three choices protect the microcontroller. The vibration sensor runs from the LaunchPad's 3.3\,V pin, not 5\,V, so its output cannot exceed 3.3\,V. The HC-05 signals are at 3.3\,V and connect directly to \code{PB0} and \code{PB1}, which must never see 5\,V. The relay inputs are pulled towards 5\,V by the module, which is acceptable because \code{PA2} and \code{PA3} tolerate 5\,V when configured as inputs.
+
+\subsection{220 V Wiring and Safety}
+
+Figure~\ref{fig:mains} shows the mains side. The two relays are used differently because the two requirements are different.
+
+\begin{figure}[H]
+\centering
+\input{figures/wiring_mains}
+\caption{Mains wiring. Relay 1 is in parallel with the manual switch; relay 2 is in series with the live wire of the socket. Both use the normally open contact.}
+\label{fig:mains}
+\end{figure}
+
+\textbf{Lamp.} The COM--NO contacts of relay 1 are in parallel with the manual switch, so closing either one lights the lamp and the manual switch works even when the board is off. The consequence is that the relay cannot turn the lamp off while the manual switch is on. No pin reads the manual switch, so the app shows the state of the relay, not of the lamp.
+
+\textbf{Plug.} The COM--NO contacts of relay 2 are in series with live. When the relay is off, or the board has no power, the socket's live terminal is disconnected.
+
+The mains plug is pulled out before any relay screw or wire is touched, hands stay off the wiring while a test runs, and the 220\,V wires are kept away from the LaunchPad, the HC-05 and their jumpers. The last rule also reduces the noise described in Section~\ref{sec:noise}.
+
+\subsection{Prototype Photos}
+\label{sec:photos}
+
+Figures~\ref{fig:photo_board} and~\ref{fig:photo_bench} show the prototype during bench testing.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[height=5.6cm]{figures/photo_launchpad.jpg}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[height=5.6cm]{figures/photo_relay.jpg}
+\end{minipage}
+\caption{Left: the LaunchPad with its jumper wires, powered through the DEBUG USB port. Right: the two-channel relay module beside the LaunchPad, with the load wires in its screw terminals.}
+\label{fig:photo_board}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[height=5.4cm]{figures/photo_bench.jpg}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\includegraphics[height=5.4cm]{figures/photo_mains.jpg}
+\end{minipage}
+\caption{Bench prototype. Left: the full setup, with a phone showing a temperature of 22.2\,\textdegree C. Right: the lamp in its holder, the LaunchPad, the relay module and the breadboards.}
+\label{fig:photo_bench}
+\end{figure}
+
+\noindent\todo{add a photo of the finished panel with the wires hidden, as the project description requires}

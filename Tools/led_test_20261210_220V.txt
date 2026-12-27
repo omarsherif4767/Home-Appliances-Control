@@ -1,0 +1,24 @@
+﻿20:42:33  Board says: LAMP:0  PLUG:0  DOOR:CLOSED  TEMP:20.3  ALARM:0
+20:42:33  --- Round 1 of 3 ---
+20:42:37  LAMP on          -> only the lamp LED lit
+20:42:44  ALL OFF          -> both LEDs fully dark
+20:42:51  PLUG on          -> only the plug LED lit
+20:42:58  ALL OFF          -> both LEDs fully dark
+20:43:05  LAMP and PLUG on -> both LEDs lit
+20:43:12  ALL OFF          -> both LEDs fully dark
+20:43:18  --- Round 2 of 3 ---
+20:43:20  LAMP on          -> only the lamp LED lit
+20:43:27  ALL OFF          -> both LEDs fully dark
+20:43:34  PLUG on          -> only the plug LED lit
+20:43:41  ALL OFF          -> both LEDs fully dark
+20:43:50  LAMP and PLUG on -> both LEDs lit
+20:43:57  ALL OFF          -> both LEDs fully dark
+20:44:03  --- Round 3 of 3 ---
+20:44:07  LAMP on          -> only the lamp LED lit
+20:44:14  ALL OFF          -> both LEDs fully dark
+20:44:21  PLUG on          -> only the plug LED lit
+20:44:28  ALL OFF          -> both LEDs fully dark
+20:44:34  LAMP and PLUG on -> both LEDs lit
+20:44:41  ALL OFF          -> both LEDs fully dark
+20:44:48  Both relays were told OFF. Watch 20 s more: nothing may switch on by itself.
+20:45:12  Finished.

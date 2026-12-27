@@ -1,0 +1,86 @@
+\section{Problems Faced and Solutions}
+\label{sec:problems}
+
+Table~\ref{tab:problems} summarises the four main problems; the subsections explain each one.
+
+\begin{table}[H]
+\centering
+\caption{Main problems, causes and solutions.}
+\label{tab:problems}
+\small
+\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule
+Problem & Cause & Solution \\
+\midrule
+Door always shown as closed & \code{PA4} on our board always reads 0 & Door moved to \code{PE0} \\
+Messages damaged when the fan switches & Electrical noise from the relay contacts and motor & ACK before relay, input filtering, empty line first, one retry \\
+3.3\,V may not turn the relay fully off & Module input is supplied from 5\,V & Release the pin instead of driving it high \\
+Relay click could be reported as a knock & The click shakes the panel & Ignore the sensor for 0.5\,s after a relay command \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The Door Pin \texttt{PA4} Always Reads 0}
+\label{sec:pa4}
+
+\textbf{Symptom.} The door was reported as closed wherever the magnet was, and the guided test gave 0 correct steps of 4.
+
+\textbf{Diagnosis.} We removed possible causes one at a time. Unplugging the vibration sensor's signal wire changed nothing (0 of 4, \code{door\_test\_vib\_off\_20261210\_2357}), so the new sensor was not interfering. Pulling the reed wire off \code{PA4} changed nothing either (\code{door\_test\_wire\_20261210\_2353}), so the reed switch was not at fault. Finally we read \code{PA4} with nothing connected. The internal pull-up should make an open pin read 1, but the board still reported closed.
+
+\textbf{Cause.} The pin reads 0 regardless of what is connected, so we concluded that \code{PA4} is damaged on our LaunchPad. We do not know when or how this happened.
+
+\textbf{Solution and evidence.} We moved the switch to the free pin \code{PE0} and its interrupt to Port E. After the change, every movement of the magnet that changed the door's state produced one correct message (Section~\ref{sec:testing}).
+
+\subsection{Electrical Noise from Switching Loads}
+\label{sec:noise}
+
+\textbf{Symptom.} In the first full test only 14 of 30 commands were acknowledged correctly. Replies arrived damaged, such as \code{ACKU0} in place of \code{ACK:PLUG:0}, and commands reached the board with extra characters, such as \code{UuRPLUG:1}.
+
+\textbf{Diagnosis.} We wrote a script that switches a fan through the plug relay and records the reply to every command. It showed two separate effects: replies being sent at the moment of switching were damaged, and the first message sent to the board after a switch could be lost.
+
+\textbf{Cause.} Switching the relay contacts and the fan's motor creates electrical noise that puts false bytes on the serial line.
+
+\textbf{Solution.} We made four changes:
+\begin{enumerate}
+  \item The board sends the acknowledgement and waits until it has left before moving the relay.
+  \item The board skips non-printable bytes, discards partial lines older than 200\,ms, and enables the pull-up on \code{PB0} so the idle receive line stays high.
+  \item The app sends an empty line before each command.
+  \item The app resends a command once if no acknowledgement arrives.
+\end{enumerate}
+
+\textbf{Evidence.} Table~\ref{tab:noise} compares the two fan tests, which ran about six minutes apart with firmware that differed in the order of acknowledgement and relay. The second change was already partly present in the first of them. The effect of the empty line was measured separately: 10 of 12 commands worked without it and 12 of 12 with it.
+
+\begin{table}[H]
+\centering
+\caption{Ten fan switches before and after sending the acknowledgement first.}
+\label{tab:noise}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Relay first (16:08) & ACK first (16:14) \\
+\midrule
+Commands acknowledged correctly at the first try & 4 of 10 & \textbf{10 of 10} \\
+Damaged lines from the board & 6 & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These changes reduce the effect of the noise but do not remove its source. Losses still occurred afterwards, as Section~\ref{sec:testing} reports.
+
+\subsection{Turning Off a 5 V Relay Module from a 3.3 V Pin}
+
+\textbf{Symptom.} We have no log of a relay failing to turn off. This was identified as a risk, and the design avoids it.
+
+\textbf{Cause.} The module turns off when its input is near its 5\,V supply. A high level from the microcontroller is only 3.3\,V, which may leave the input partly on.
+
+\textbf{Solution.} For OFF, the firmware changes the pin to an input so that the module pulls its own input up.
+
+\textbf{Evidence.} In the test with 220\,V, both relays went off every time and stayed off. The simulator confirms that the pin is never driven high.
+
+\subsection{Relay Clicks and the Vibration Sensor}
+
+\textbf{Symptom.} The relay's click shakes the panel, so a lamp command could be reported as a knock. We foresaw this when adding the sensor and have no log of a false alert caused by it.
+
+\textbf{Solution.} After every relay command the firmware discards sensor edges for 0.5\,s. Requiring at least 4 edges also rejects isolated noise pulses.
+
+\textbf{Evidence.} In the simulator, shaking caused by a relay click produced no alert. We have no recorded hardware test of this case (Section~\ref{sec:limits}).

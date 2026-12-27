@@ -1,0 +1,87 @@
+\section{Bluetooth Protocol and Mobile App}
+\label{sec:app}
+
+\subsection{Message Protocol}
+
+Every message is one line of ASCII text ending in a newline, sent at 9600 baud. Text costs a few more bytes than a binary format, but it can be read by eye and tested from any serial terminal. Table~\ref{tab:protocol} lists all messages.
+
+\begin{table}[H]
+\centering
+\caption{Messages exchanged between the app and the board. The last two rows are our additions.}
+\label{tab:protocol}
+\small
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+Direction & Message & Meaning \\
+\midrule
+App to board & \code{LAMP:1}, \code{LAMP:0} & Lamp relay on or off \\
+App to board & \code{PLUG:1}, \code{PLUG:0} & Plug relay on or off \\
+App to board & \code{LIMIT:30} & Temperature limit in whole degrees ($-999$ to 999) \\
+App to board & \code{STATUS?} & Request the full state \\
+\midrule
+Board to app & \code{ACK:<command>} & The command was accepted; repeats it \\
+Board to app & \code{TEMP:27.5} & Temperature, every second \\
+Board to app & \code{DOOR:OPEN}, \code{DOOR:CLOSED} & Sent at start-up, on every change and in the status reply \\
+Board to app & \code{ALARM:1}, \code{ALARM:0} & Sent on every alarm change and in the status reply \\
+\midrule
+Board to app & \code{ERR:<line>} & \emph{Addition:} the line was not understood \\
+Board to app & \code{VIB:1} & \emph{Addition:} a knock or shake, once per shake \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The reply to \code{STATUS?} is five lines: \code{LAMP:}, \code{PLUG:}, \code{DOOR:}, \code{TEMP:} and \code{ALARM:}.
+
+\subsection{App Structure}
+
+The app is written in Flutter and Dart for Android. It opens the serial profile of Bluetooth Classic, which the HC-05 provides. iPhones do not let apps use this profile, so there is no iOS version. Table~\ref{tab:appfiles} lists the main modules.
+
+\begin{table}[H]
+\centering
+\caption{Main modules of the Android app (\texttt{App/lib}).}
+\label{tab:appfiles}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+File & Responsibility \\
+\midrule
+\code{board\_link.dart} & Opens the Bluetooth connection and passes complete lines in both directions \\
+\code{protocol.dart} & Builds commands, parses received lines, and drops noise bytes \\
+\code{paced\_sender.dart} & Sends one line at a time, with an empty line before each \\
+\code{board\_controller.dart} & Holds the state; handles acknowledgements, retries, re-synchronisation and the door log \\
+\code{storage.dart} & Saves the limit, the door log and the last device on the phone \\
+\code{demo\_board.dart} & Imitates the board, for tests and for use without hardware \\
+\code{screens/} & Connect, home, temperature limit, door log and messages screens \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The \textbf{connect} screen lists the paired HC-05. The \textbf{home} screen shows the temperature, the lamp and plug tiles, the door and the vibration count. A panel sets the \textbf{temperature limit}. The \textbf{door log} groups openings and closings by day, and the \textbf{messages} screen shows every line sent and received, which we used for debugging. When \code{ALARM:1} arrives, the temperature card turns red, a pop-up appears and the phone vibrates.
+
+\medskip\noindent\todo{add app screenshots: connect, home, temperature limit, door log, messages}
+
+\subsection{Keeping the App and the Board in Step}
+
+The app treats the board as the authority on its own state. A tile shows On only after the board confirms it, not when it is tapped. Four mechanisms keep the two in step over an imperfect link:
+
+\begin{itemize}
+  \item \textbf{Empty line first.} Before every command the app sends an empty line and waits 100\,ms. After a motor has been switched, the first thing the board receives can be damaged, and the empty line takes that damage instead of the command. The board answers \code{ERR:}, which the app ignores.
+  \item \textbf{Acknowledgement and one retry.} If no \code{ACK} arrives within 1.5\,s, the app sends the command once more. If the second attempt also fails, it tells the user to check the lamp or plug, because the command may have worked even though its reply was lost. A repeated command is harmless, since each one sets a state and does not toggle it.
+  \item \textbf{Periodic re-synchronisation.} Every 10\,s the app sends the saved limit and \code{STATUS?}. This corrects the screen after a lost line and restores the limit after a board reset.
+  \item \textbf{Connection start.} After connecting, the app waits 1\,s, sends an empty line to clear any partial line on the board, then sends the limit and asks for the full state.
+\end{itemize}
+
+\subsection{Door Log}
+
+The board has no real-time clock, so the app stamps each door change with the phone's time, as the project description specifies. Only a change counts: the first door message after connecting sets the current state and creates no entry. The log keeps the latest 500 events in the phone's storage and survives closing the app. A change found through the periodic \code{STATUS?} is stamped with the time the app noticed it, and changes made while the phone is disconnected are not recorded.
+
+\subsection{One Command from Tap to Lamp}
+
+Figure~\ref{fig:seq} follows one tap on the Lamp tile through the whole system.
+
+\begin{figure}[H]
+\centering
+\input{figures/sequence}
+\caption{Sequence of messages when the user turns the lamp on. Time runs downwards and is not to scale.}
+\label{fig:seq}
+\end{figure}

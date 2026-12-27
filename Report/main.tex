@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,calc}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  pdftitle={Home Appliances Control: Technical Report},
+  pdfauthor={CSE322 Team 10}
+}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  justification=raggedright,
+  singlelinecheck=false
+}
+
+\setlist[itemize]{leftmargin=1.4em, itemsep=0.2em, topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=0.2em, topsep=0.3em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\degC}{\,\textdegree C}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\emergencystretch 3em
+
+\lstset{
+  language=C,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries,
+  commentstyle=\color{black!60},
+  columns=fullflexible,
+  keepspaces=true,
+  frame=lines,
+  framerule=0.4pt,
+  aboveskip=0.8em,
+  belowskip=0.8em,
+  captionpos=t,
+  abovecaptionskip=0.4em
+}
+
+% One style for every diagram
+\definecolor{accent}{HTML}{2B5C8A}
+\tikzset{
+  every picture/.style={>={Stealth[length=2mm]}, font=\footnotesize},
+  box/.style={draw=black!75, fill=white, rounded corners=1.5pt, align=center,
+              inner sep=4pt, minimum height=8mm},
+  main/.style={box, draw=accent, fill=accent!9, thick},
+  proc/.style={draw=black!75, fill=white, align=center, inner sep=4pt, minimum height=8mm},
+  io/.style={draw=black!75, fill=accent!9, trapezium, trapezium left angle=75,
+             trapezium right angle=105, trapezium stretches body, align=center,
+             inner sep=4pt, minimum height=8mm},
+  dec/.style={draw=black!75, fill=black!5, diamond, aspect=2.4, align=center, inner sep=1pt},
+  term/.style={draw=black!75, fill=accent!18, rounded rectangle, align=center,
+               inner sep=5pt, minimum height=7mm},
+  flow/.style={->, black!80, semithick},
+  lab/.style={font=\scriptsize, inner sep=2pt},
+}
+
+% Tighter contents list, so that it fits under the abstract
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{0.45em}{}{}
+\makeatother
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+
+{\large CSE322 --- Introduction to Embedded Systems}\\[1.5em]
+\rule{\linewidth}{0.6pt}\\[1.2em]
+{\LARGE\bfseries Home Appliances Control: Technical Report}\\[0.8em]
+{\large Bluetooth Control and Monitoring of a Small Home\\
+with the TM4C123GH6PM and an Android App}\\[0.8em]
+\rule{\linewidth}{0.6pt}\\[2.5em]
+
+{\large\bfseries Team 10}\\[0.5em]
+{\large\bfseries Team Members}\\[1.2em]
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Name} & \textbf{Student ID} \\
+\midrule
+Omar Sherif Mohamed Abd Elaziz & 24P0019 \\
+Mohamed Ayman Mohamed Metwaly Khalifa & 24P0293 \\
+Adham Amr Abdelmohsen Ahmed El Zaini & 24P0261 \\
+Amr Ahmed Hashem Mokbel Hassen & 24P0417 \\
+Lujain Mohamed Helmi Mohamed Eladl Basl & 24P0285 \\
+Jana Ahmed Saieed Shaban & 24P0410 \\
+\bottomrule
+\end{tabular}
+
+\vfill
+{\large December 2026}
+\end{titlepage}
+
+\begin{abstract}
+This report documents a home-appliance prototype built on the TM4C123GH6PM LaunchPad and controlled from an Android phone over Bluetooth. The board switches a 220\,V lamp and a power plug through two relays, reports the state of a door and the room temperature, and raises an alarm above a limit set in the app. We added a vibration sensor that reports a knock on the panel. The firmware is written in register-level C: four short interrupt handlers record events and a non-blocking main loop acts on them. The report covers the hardware and wiring, the firmware and its flowcharts, the text protocol and the app, the tests, and the problems we met. Two of these shaped the design. Pin \code{PA4} on our board always reads 0, so the door switch uses \code{PE0} instead. Electrical noise from switching a fan also corrupted Bluetooth messages; sending the acknowledgement before moving the relay raised intact acknowledgements in our fan test from 4 of 10 to 10 of 10, although isolated losses remain and are handled by the app.
+\end{abstract}
+
+{\footnotesize\linespread{0.93}\selectfont\tableofcontents}
+\newpage
+
+\input{sections/sec1_introduction}
+\newpage
+\input{sections/sec2_contributions}
+\newpage
+\input{sections/sec3_hardware}
+\newpage
+\input{sections/sec4_firmware}
+\newpage
+\input{sections/sec5_flowcharts}
+\newpage
+\input{sections/sec6_protocol_app}
+\newpage
+\input{sections/sec7_testing}
+\newpage
+\input{sections/sec8_problems}
+\newpage
+\input{sections/sec9_conclusion}
+
+
+\end{document}

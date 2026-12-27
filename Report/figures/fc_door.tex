@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[term] (s) at (0,0) {\texttt{Door\_Update}};
+\node[dec,text width=1.7cm] (d1) at (0,-1.7) {Edge seen?};
+\node[dec,text width=1.7cm] (d2) at (0,-3.8) {Quiet for 50\,ms?};
+\node[proc,text width=2.9cm] (p1) at (0,-5.6) {Clear ``edge seen'',\\read \texttt{PE0} once};
+\node[dec,text width=1.7cm] (d3) at (0,-7.4) {Level changed?};
+\node[proc,text width=2.9cm] (p2) at (0,-9.2) {Save the new level};
+\node[term] (r1) at (0,-10.6) {Return 1 (changed)};
+\node[term] (r0) at (3.6,-10.6) {Return 0};
+\draw[flow](s)--(d1);\draw[flow](d1)--node[lab,right]{yes}(d2);\draw[flow](d2)--node[lab,right]{yes}(p1);
+\draw[flow](p1)--(d3);\draw[flow](d3)--node[lab,right]{yes}(p2);\draw[flow](p2)--(r1);
+\draw[flow](d1)-|node[lab,above,pos=.25]{no}(r0);
+\draw[flow](d2)--node[lab,above]{no}(d2-|r0);\draw[flow](d3)--node[lab,above]{no}(d3-|r0);
+\end{tikzpicture}

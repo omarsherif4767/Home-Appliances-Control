@@ -1,0 +1,57 @@
+16:14:50.276  Fan noise test (fine probes) on COM6, 5 cycles. Firmware: line timeout + ACK before relay.
+16:14:51.594     <- ERR:   (board did not understand)
+16:14:54.060  Baseline, nothing switching, STATUS? every 0.25 s: oooooooo
+16:14:54.060  --- Cycle 1 of 5 ---
+16:14:54.060  -> PLUG:1
+16:14:54.125     <- ACK:PLUG:1
+16:14:57.200     ACK intact after 66 ms
+16:14:57.200     STATUS? every 0.25 s from 0.25 s to 3 s: ooooooooooo   (o = OK, X = failed)
+16:14:58.226  -> PLUG:0
+16:14:58.294     <- ACK:PLUG:0
+16:15:01.359     ACK intact after 68 ms
+16:15:01.359     STATUS? every 0.25 s from 0.25 s to 3 s: Xoooooooooo   (o = OK, X = failed)
+16:15:02.372  --- Cycle 2 of 5 ---
+16:15:02.375  -> PLUG:1
+16:15:02.439     <- ACK:PLUG:1
+16:15:05.510     ACK intact after 65 ms
+16:15:05.510     STATUS? every 0.25 s from 0.25 s to 3 s: ooooooooooo   (o = OK, X = failed)
+16:15:06.540  -> PLUG:0
+16:15:06.604     <- ACK:PLUG:0
+16:15:09.693     ACK intact after 64 ms
+16:15:09.693     STATUS? every 0.25 s from 0.25 s to 3 s: Xoooooooooo   (o = OK, X = failed)
+16:15:10.706  --- Cycle 3 of 5 ---
+16:15:10.711  -> PLUG:1
+16:15:10.772     <- ACK:PLUG:1
+16:15:13.928     ACK intact after 61 ms
+16:15:13.928     STATUS? every 0.25 s from 0.25 s to 3 s: ooooooooooo   (o = OK, X = failed)
+16:15:14.961  -> PLUG:0
+16:15:15.008     <- ACK:PLUG:0
+16:15:18.126     ACK intact after 46 ms
+16:15:18.138     STATUS? every 0.25 s from 0.25 s to 3 s: Xoooooooooo   (o = OK, X = failed)
+16:15:19.159  --- Cycle 4 of 5 ---
+16:15:19.159  -> PLUG:1
+16:15:19.225     <- ACK:PLUG:1
+16:15:22.293     ACK intact after 66 ms
+16:15:22.293     STATUS? every 0.25 s from 0.25 s to 3 s: ooooooooooo   (o = OK, X = failed)
+16:15:23.326  -> PLUG:0
+16:15:23.377     <- ACK:PLUG:0
+16:15:26.478     ACK intact after 51 ms
+16:15:26.478     STATUS? every 0.25 s from 0.25 s to 3 s: Xoooooooooo   (o = OK, X = failed)
+16:15:27.507  --- Cycle 5 of 5 ---
+16:15:27.510  -> PLUG:1
+16:15:27.571     <- ACK:PLUG:1
+16:15:30.679     ACK intact after 62 ms
+16:15:30.679     STATUS? every 0.25 s from 0.25 s to 3 s: ooooooooooo   (o = OK, X = failed)
+16:15:31.694  -> PLUG:0
+16:15:31.761     <- ACK:PLUG:0
+16:15:34.825     ACK intact after 67 ms
+16:15:34.825     STATUS? every 0.25 s from 0.25 s to 3 s: Xoooooooooo   (o = OK, X = failed)
+16:15:35.862  --- Safety: plug OFF and final state ---
+16:15:35.862  -> PLUG:0
+16:15:35.928     <- ACK:PLUG:0
+16:15:36.939  Final: LAMP:0 PLUG:0 DOOR:CLOSED ALARM:0
+16:15:37.278  =========== SUMMARY ===========
+16:15:37.278  Switches: 10. ACK arrived intact: 10 of 10.
+16:15:37.278  STATUS? in the 3 s after a switch: 105 of 110 OK
+16:15:37.278  Garbled lines from the board: 0.  ERR answers: 1 (1 is the empty line sent at the start).
+16:15:37.278  Log saved to C:\Users\hashe\OneDrive\Desktop\Embedded\Tools\fan_test_20261207_1614.txt

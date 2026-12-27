@@ -1,0 +1,29 @@
+﻿Full test, started 12/07/2026 15:49:09
+Connected on COM6
+  <- TEMP:23.4
+  <- TEMP:23.2
+  <- ERR:
+  <- TEMP:23.1
+-> STATUS?   15:49:15
+  <- LAMP:0
+  <- PLUG:0
+  <- DOOR:CLOSED
+  <- TEMP:23.1
+  <- ALARM:0
+  <- TEMP:23.2
+-> LAMP:1   15:49:16
+  <- ACK:LAMP:1
+  <- TEMP:23.2
+  <- TEMP:23.2
+   (waiting 5 s)
+  <- TEMP:23.5
+  <- TEMP:23.3
+  <- TEMP:23.2
+  <- TEMP:23.2
+  <- TEMP:22.8
+  <- TEMP:23.0
+-> LAMP:0   15:49:23
+  <- ACK:LAMP:0
+  <- TEMP:23.2
+   (waiting 3 s)
+  <- TEMP:23.2

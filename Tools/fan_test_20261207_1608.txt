@@ -1,0 +1,106 @@
+16:08:43.886  Fan noise test on COM6, 5 cycles. Firmware with the 0.2 s line timeout.
+16:08:45.230     <- ERR:   (board did not understand)
+16:08:45.585  --- Baseline: fan off, nothing switching ---
+16:08:45.707     STATUS? baseline 1: OK in 101 ms
+16:08:46.454     STATUS? baseline 2: OK in 132 ms
+16:08:47.187     STATUS? baseline 3: OK in 134 ms
+16:08:47.854     STATUS? baseline 4: OK in 100 ms
+16:08:48.573     STATUS? baseline 5: OK in 88 ms
+16:08:49.188  --- Cycle 1 of 5 ---
+16:08:49.197  -> PLUG:1
+16:08:49.263     <- ACK:PLUG:1
+16:08:49.386     STATUS? after fan ON #1: OK in 119 ms
+16:08:50.085     STATUS? after fan ON #2: OK in 100 ms
+16:08:50.785     STATUS? after fan ON #3: OK in 100 ms
+16:08:52.920  -> PLUG:0
+16:08:53.820     <- ACK:PLU?TEMP:21.5   (GARBLED)
+16:08:54.452  -> PLUG:0   (try 2)
+16:08:55.984  -> PLUG:0   (try 3)
+16:08:56.051     <- ACK:PLUG:0
+16:08:56.151     STATUS? after fan OFF #1: OK in 100 ms
+16:08:56.851     STATUS? after fan OFF #2: OK in 100 ms
+16:08:57.545     STATUS? after fan OFF #3: OK in 91 ms
+16:08:58.287     STATUS? after fan OFF #4: OK in 103 ms
+16:08:59.020     STATUS? after fan OFF #5: OK in 133 ms
+16:08:59.720     STATUS? after fan OFF #6: OK in 100 ms
+16:09:01.386  --- Cycle 2 of 5 ---
+16:09:01.386  -> PLUG:1
+16:09:01.451     <- ACK:PLUG:1
+16:09:01.585     STATUS? after fan ON #1: OK in 134 ms
+16:09:02.252     STATUS? after fan ON #2: OK in 100 ms
+16:09:02.987     STATUS? after fan ON #3: OK in 132 ms
+16:09:05.120  -> PLUG:0
+16:09:05.220     <- ACK:PUG:0   (GARBLED)
+16:09:06.652  -> PLUG:0   (try 2)
+16:09:08.185  -> PLUG:0   (try 3)
+16:09:08.255     <- ACK:PLUG:0
+16:09:08.355     STATUS? after fan OFF #1: OK in 100 ms
+16:09:09.087     STATUS? after fan OFF #2: OK in 99 ms
+16:09:09.824     STATUS? after fan OFF #3: OK in 103 ms
+16:09:10.520     STATUS? after fan OFF #4: OK in 100 ms
+16:09:11.253     STATUS? after fan OFF #5: OK in 99 ms
+16:09:11.986     STATUS? after fan OFF #6: OK in 100 ms
+16:09:13.652  --- Cycle 3 of 5 ---
+16:09:13.663  -> PLUG:1
+16:09:13.710     <- ACK:PLUG:1
+16:09:13.796     STATUS? after fan ON #1: OK in 86 ms
+16:09:14.521     STATUS? after fan ON #2: OK in 99 ms
+16:09:15.253     STATUS? after fan ON #3: OK in 105 ms
+16:09:17.386  -> PLUG:0
+16:09:17.431     <- ACK:PLUG:0
+16:09:17.531     STATUS? after fan OFF #1: OK in 96 ms
+16:09:18.252     STATUS? after fan OFF #2: OK in 100 ms
+16:09:18.986     STATUS? after fan OFF #3: OK in 100 ms
+16:09:19.719     STATUS? after fan OFF #4: OK in 100 ms
+16:09:20.421     STATUS? after fan OFF #5: OK in 100 ms
+16:09:21.154     STATUS? after fan OFF #6: OK in 98 ms
+16:09:22.787  --- Cycle 4 of 5 ---
+16:09:22.787  -> PLUG:1
+16:09:23.420     <- ACK:PLU?TEMP:21.5   (GARBLED)
+16:09:24.318  -> PLUG:1   (try 2)
+16:09:25.821  -> PLUG:1   (try 3)
+16:09:25.887     <- ACK:PLUG:1
+16:09:25.988     STATUS? after fan ON #1: OK in 101 ms
+16:09:26.721     STATUS? after fan ON #2: OK in 101 ms
+16:09:27.420     STATUS? after fan ON #3: OK in 100 ms
+16:09:29.585  -> PLUG:0
+16:09:29.651     <- ACKU0   (GARBLED)
+16:09:31.087  -> PLUG:0   (try 2)
+16:09:32.620  -> PLUG:0   (try 3)
+16:09:32.687     <- ACK:PLUG:0
+16:09:32.819     STATUS? after fan OFF #1: OK in 132 ms
+16:09:33.520     STATUS? after fan OFF #2: OK in 100 ms
+16:09:34.286     STATUS? after fan OFF #3: OK in 134 ms
+16:09:34.952     STATUS? after fan OFF #4: OK in 100 ms
+16:09:35.685     STATUS? after fan OFF #5: OK in 100 ms
+16:09:36.422     STATUS? after fan OFF #6: OK in 133 ms
+16:09:38.054  --- Cycle 5 of 5 ---
+16:09:38.054  -> PLUG:1
+16:09:38.220     <- ACK:PL?TEMP:22.8   (GARBLED)
+16:09:39.564  -> PLUG:1   (try 2)
+16:09:39.620     <- ACK:PLUG:1
+16:09:39.786     STATUS? after fan ON #1: OK in 166 ms
+16:09:40.465     STATUS? after fan ON #2: OK in 127 ms
+16:09:41.186     STATUS? after fan ON #3: OK in 133 ms
+16:09:43.254  -> PLUG:0
+16:09:43.321     <- ACK:PL0   (GARBLED)
+16:09:44.765  -> PLUG:0   (try 2)
+16:09:46.286  -> PLUG:0   (try 3)
+16:09:46.336     <- ACK:PLUG:0
+16:09:46.431     STATUS? after fan OFF #1: OK in 94 ms
+16:09:47.154     STATUS? after fan OFF #2: OK in 102 ms
+16:09:47.855     STATUS? after fan OFF #3: OK in 100 ms
+16:09:48.555     STATUS? after fan OFF #4: OK in 87 ms
+16:09:49.288     STATUS? after fan OFF #5: OK in 100 ms
+16:09:50.054     STATUS? after fan OFF #6: OK in 133 ms
+16:09:51.686  --- Safety: plug OFF and final state ---
+16:09:51.702  -> PLUG:0
+16:09:51.764     <- ACK:PLUG:0
+16:09:53.006  Final: LAMP:0 PLUG:0 DOOR:CLOSED ALARM:0
+16:09:53.323  =========== SUMMARY ===========
+16:09:53.323  PLUG commands: 10 sent. First try OK: 4. OK after a resend: 6. Never worked: 0.
+16:09:53.323  STATUS? baseline (no switching): 5/5 OK
+16:09:53.323  STATUS? right after fan ON:      15/15 OK
+16:09:53.323  STATUS? right after fan OFF:     30/30 OK
+16:09:53.334  Garbled lines from the board: 6.  ERR answers (command arrived spoiled): 1.
+16:09:53.336  Log saved to C:\Users\hashe\OneDrive\Desktop\Embedded\Tools\fan_test_20261207_1608.txt

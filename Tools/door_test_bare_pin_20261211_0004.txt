@@ -1,0 +1,6 @@
+﻿00:04:21.460     <- LAMP:0
+00:04:21.475     <- PLUG:0
+00:04:21.527     <- DOOR:CLOSED
+00:04:21.527     <- ALARM:0
+00:04:22  Start: the board says DOOR:CLOSED
+00:04:22  RESULT: 0 of 0 steps right; 4 temperatures received

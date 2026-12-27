@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1cm,y=0.82cm]
+\node[main, minimum width=3.4cm, minimum height=4.6cm] (mcu) at (0,0) {\textbf{TM4C123GH6PM}\\LaunchPad\\[4pt]Reads the inputs,\\drives the outputs,\\decides the alarm};
+\node[box, minimum width=3.7cm] (hc) at (-5.6,2.1) {\textbf{HC-05}\\UART1, 9600 baud};
+\node[box, minimum width=3.7cm] (app) at (-5.6,3.9) {\textbf{Android app}\\commands and status};
+\node[box, minimum width=3.7cm] (lm) at (-5.6,0.7) {\textbf{LM35}\\10\,mV per \textdegree C};
+\node[box, minimum width=3.7cm] (door) at (-5.6,-0.7) {\textbf{Door reed switch}\\other wire to GND};
+\node[box, dashed, minimum width=3.7cm] (vib) at (-5.6,-2.1) {\textbf{Vibration sensor}\\our extra};
+\node[box, minimum width=3.4cm] (r1) at (5.2,2.1) {\textbf{Relay 1}\\parallel to switch};
+\node[box, minimum width=3.4cm] (r2) at (5.2,0) {\textbf{Relay 2}\\series with live};
+\node[box, minimum width=3.4cm] (ps) at (5.2,-2.1) {\textbf{External 5\,V supply}\\relays, LM35, HC-05};
+\node[box] (lamp) at (5.2,3.9) {220\,V lamp};
+\node[box] (plug) at (8.0,0) {220\,V\\plug};
+\draw[<->,semithick] (app) -- node[lab,right]{Bluetooth} (hc);
+\draw[<->,semithick] (hc) -- node[lab,above]{\texttt{PB0}, \texttt{PB1}} (hc -| mcu.west);
+\draw[flow] (lm) -- node[lab,above]{\texttt{PE3}} (lm -| mcu.west);
+\draw[flow] (door) -- node[lab,above]{\texttt{PE0}} (door -| mcu.west);
+\draw[flow] (vib) -- node[lab,above]{\texttt{PD6}} (vib -| mcu.west);
+\draw[flow] (r1 -| mcu.east) -- node[lab,above]{\texttt{PA2}} (r1);
+\draw[flow] (r2 -| mcu.east) -- node[lab,above]{\texttt{PA3}} (r2);
+\draw[semithick] (ps -| mcu.east) -- node[lab,above]{GND} (ps);
+\draw[flow] (r1) -- (lamp);
+\draw[flow] (r2) -- (plug);
+\end{tikzpicture}

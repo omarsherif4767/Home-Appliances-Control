@@ -1,0 +1,27 @@
+21:38:46.438     <- LAMP:0
+21:38:46.445     <- PLUG:0
+21:38:46.445     <- DOOR:OPEN
+21:38:46.445     <- ALARM:0
+21:38:47.560     <- VIB:1
+21:38:47  CALM: nobody touches the panel for 20 s
+21:39:14  Calm result: 0 false alarms (must be 0), 21 temperatures in 20 s
+21:39:14  KNOCK 1 of 5 now, once
+21:39:16.858     <- VIB:1
+21:39:19      VIB:1 received: 1 (should be 1)
+21:39:26  KNOCK 2 of 5 now, once
+21:39:27.692     <- VIB:1
+21:39:30      VIB:1 received: 1 (should be 1)
+21:39:34.828     <- VIB:1
+21:39:37      1 more while waiting
+21:39:37  KNOCK 3 of 5 now, once
+21:39:39.428     <- VIB:1
+21:39:41      VIB:1 received: 1 (should be 1)
+21:39:47  KNOCK 4 of 5 now, once
+21:39:49.447     <- VIB:1
+21:39:52      VIB:1 received: 1 (should be 1)
+21:39:55.405     <- VIB:1
+21:39:58      1 more while waiting
+21:39:58  KNOCK 5 of 5 now, once
+21:40:01.589     <- VIB:1
+21:40:03      VIB:1 received: 1 (should be 1)
+21:40:09  RESULT: 5 of 5 knocks gave exactly one alert

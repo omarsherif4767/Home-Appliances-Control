@@ -1,0 +1,83 @@
+16:45:56.300  Phone-like test on COM6: idle 4000 ms, then one command, 3 s to answer. _ackfirst
+16:45:57.949     <- + 2585 ms  ERR:
+16:46:02.430  -> LAMP:1
+16:46:02.483     <- +   54 ms  ACK:LAMP:1
+16:46:03.215     <- +  786 ms  TEMP:22.3
+16:46:04.188     <- + 1759 ms  TEMP:22.6
+16:46:05.181     <- + 2752 ms  TEMP:22.4
+16:46:05.754     RESULT: ACK after 54 ms
+16:46:09.760  -> LAMP:0
+16:46:09.814     <- +   55 ms  ACK:LAMP:0
+16:46:10.093     <- +  333 ms  TEMP:22.7
+16:46:11.081     <- + 1322 ms  TEMP:22.6
+16:46:12.058     <- + 2299 ms  TEMP:22.4
+16:46:12.783     RESULT: ACK after 55 ms
+16:46:16.793  -> LAMP:1
+16:46:16.846     <- +   55 ms  ACK:LAMP:1
+16:46:17.013     <- +  222 ms  TEMP:21.1
+16:46:17.984     <- + 1192 ms  TEMP:21.1
+16:46:18.984     <- + 2192 ms  TEMP:21.1
+16:46:19.815     RESULT: ACK after 55 ms
+16:46:23.821  -> LAMP:0
+16:46:23.891     <- +   70 ms  ERR:*
+16:46:23.904     <- +   83 ms  TEMP:22.6
+16:46:24.883     <- + 1061 ms  TEMP:22.7
+16:46:25.882     <- + 2061 ms  TEMP:22.6
+16:46:26.831     RESULT: NO ACK within 3 s
+16:46:30.849  -> LAMP:1
+16:46:30.899     <- +   49 ms  ACK:LAMP:1
+16:46:31.782     <- +  933 ms  TEMP:22.4
+16:46:32.762     <- + 1912 ms  TEMP:22.4
+16:46:33.749     <- + 2901 ms  TEMP:22.2
+16:46:33.859     RESULT: ACK after 49 ms
+16:46:37.881  -> LAMP:0
+16:46:37.927     <- +   44 ms  ACK:LAMP:0
+16:46:38.681     <- +  800 ms  TEMP:22.4
+16:46:39.680     <- + 1799 ms  TEMP:22.3
+16:46:40.650     <- + 2769 ms  TEMP:22.6
+16:46:40.916     RESULT: ACK after 44 ms
+16:46:44.948  -> PLUG:1
+16:46:45.017     <- +   67 ms  ACK:PLUG:1
+16:46:45.583     <- +  635 ms  TEMP:21.5
+16:46:46.552     <- + 1604 ms  TEMP:21.3
+16:46:47.564     <- + 2615 ms  TEMP:21.2
+16:46:47.949     RESULT: ACK after 67 ms
+16:46:51.950  -> PLUG:0
+16:46:52.483     <- +  533 ms  TEMP:22.4
+16:46:53.481     <- + 1531 ms  TEMP:22.8
+16:46:54.448     <- + 2498 ms  TEMP:22.4
+16:46:54.992     RESULT: NO ACK within 3 s
+16:46:59.016  -> PLUG:1
+16:46:59.060     <- +   44 ms  ACK:PLUG:1
+16:46:59.415     <- +  399 ms  TEMP:22.4
+16:47:00.381     <- + 1366 ms  TEMP:22.2
+16:47:01.347     <- + 2332 ms  TEMP:22.4
+16:47:02.029     RESULT: ACK after 44 ms
+16:47:06.047  -> PLUG:0
+16:47:06.092     <- +   45 ms  ACK:PLUG:0
+16:47:06.293     <- +  245 ms  TEMP:21.1
+16:47:07.281     <- + 1234 ms  TEMP:21.4
+16:47:08.261     <- + 2214 ms  TEMP:21.3
+16:47:09.049     RESULT: ACK after 45 ms
+16:47:09.049  --- Safety: both OFF ---
+16:47:09.094     <- +   45 ms  ERR:*
+16:47:10.448     <- +   82 ms  ACK:LAMP:0
+16:47:11.626     <- +   45 ms  ACK:PLUG:0
+16:47:12.847     <- + 1266 ms  LAMP:0
+16:47:12.847     <- + 1266 ms  PLUG:0
+16:47:12.858     <- + 1277 ms  DOOR:CLOSED
+16:47:12.880     <- + 1299 ms  ALARM:0
+16:47:13.802  Final: LAMP:0 PLUG:0 DOOR:CLOSED ALARM:0
+16:47:13.802  =========== SUMMARY ===========
+16:47:13.802  LAMP:1  ACK in 54 ms
+16:47:13.802  LAMP:0  ACK in 55 ms
+16:47:13.802  LAMP:1  ACK in 55 ms
+16:47:13.818  LAMP:0  NO ACK
+16:47:13.818  LAMP:1  ACK in 49 ms
+16:47:13.818  LAMP:0  ACK in 44 ms
+16:47:13.818  PLUG:1  ACK in 67 ms
+16:47:13.818  PLUG:0  NO ACK
+16:47:13.818  PLUG:1  ACK in 44 ms
+16:47:13.828  PLUG:0  ACK in 45 ms
+16:47:13.934  ACKs received: 8 of 10
+16:47:13.934  Log saved to C:\Users\hashe\OneDrive\Desktop\Embedded\Tools\lamp_test_20261207_1645_ackfirst.txt
