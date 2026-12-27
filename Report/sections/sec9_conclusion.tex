@@ -13,10 +13,6 @@
   \item \textbf{The link is not secured} beyond the HC-05's pairing PIN.
 \end{itemize}
 
-\subsection{Possible Improvements}
-
-The first improvement would be to reduce the noise at its source, for example with a snubber across the contacts that switch the fan. A checksum on each line would let the board reject every damaged command, including one that happens to resemble a valid one. Storing the limit in the microcontroller's EEPROM would keep it after a reset. Sensing the lamp circuit through an isolated input would let the app show whether the lamp is really lit.
-
 \subsection{Conclusion}
 
 We built a home-appliance prototype that switches a lamp and a plug from a phone and reports the door, the temperature and knocks on the panel. Short interrupt handlers with a non-blocking main loop kept the firmware simple, and the layered structure let us move the door to another pin by changing one module and the vector table. The most useful lesson was that a design that is correct in logic can still fail when it switches a real motor. Recording every message in a log let us separate the two effects of the noise and measure each correction.
